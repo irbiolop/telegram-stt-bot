@@ -128,7 +128,9 @@ except Exception as _je:
 
 BANNER = "🎙 ربات تبدیل صدا به متن فارسی (Google Speech API) — آماده به کار"
 
-client = TelegramClient(SESSION_NAME, API_ID, API_HASH)
+# catch_up=True: بعد از هر قطع‌ووصل شبکهٔ کوتاه، پیام‌های ازدست‌رفته دوباره تحویل
+# گرفته می‌شوند تا هیچ درخواستی بی‌پاسخ نماند.
+client = TelegramClient(SESSION_NAME, API_ID, API_HASH, catch_up=True)
 
 # ================== وضعیت صف پردازش ==================
 queue_lock = asyncio.Lock()     # پردازش ترتیبی: هر لحظه فقط یک فایل
@@ -2789,6 +2791,32 @@ def start_health_server():
         log.warning(f"⚠️ سرور سلامت راه نیفتاد (روی کامپیوتر شخصی مهم نیست): {e}")
 
 
+def start_self_ping():
+    """
+    ضدخواب: هر ۱۰ دقیقه خودِ سرویس به URL عمومی‌اش پینگ می‌زند.
+    پلن رایگان Render بعد از ۱۵ دقیقه بدون درخواست ورودی، سرویس را
+    خوابانده و کانتینر را نابود می‌کند؛ در آن فاصله پیام‌های کاربر
+    برای همیشه از دست می‌روند (نشست تله‌تون تازه ساخته می‌شود و
+    پیام‌های قبلی تحویل داده نمی‌شوند). این حلقه با زدن پینگ به
+    آدرس عمومی (که مثل ترافیک ورودی حساب می‌شود) تایمر ۱۵ دقیقه را
+    مرتب صفر می‌کند تا سرویس ۲۴/۷ بیدار بماند.
+    """
+    url = os.getenv("RENDER_EXTERNAL_URL")
+    if not url:
+        return  # روی Colab/HF فعلاً نیازی نیست؛ همان پینگ بیرونی کار می‌کند
+
+    def _loop():
+        while True:
+            time.sleep(600)  # ۱۰ دقیقه — کمتر از آستانهٔ ۱۵ دقیقهٔ Render
+            try:
+                requests.get(url, timeout=30)
+            except Exception:
+                pass  # خطای موقت پینگ نباید بات را بکشد
+
+    threading.Thread(target=_loop, daemon=True).start()
+    log.info(f"🛡 پینگ ضدخواب داخلی هر ۱۰ دقیقه روی {url} فعال شد")
+
+
 # =========================================================
 #  اجرا
 # =========================================================
@@ -2796,6 +2824,7 @@ async def main():
     # اول پورت سلامت باز شود تا Render/HF اسکن پورت را پاس کند و
     # cron-job.org حتی هنگام اختلال تلگرام هم پاسخ بگیرد (تابع idempotent است)
     start_health_server()
+    start_self_ping()
     await client.start(bot_token=BOT_TOKEN)
     me = await client.get_me()
     log.info(BANNER)
