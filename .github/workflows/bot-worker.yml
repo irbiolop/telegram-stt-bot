@@ -1,0 +1,53 @@
+name: bot-worker
+
+on:
+  repository_dispatch:
+    types: [bot-task]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "JSON تسک برای تست دستی (مثال: {\"type\":\"test\",\"chat_id\":123})"
+        required: false
+        default: ""
+
+# هر لحظه فقط یک راننده؛ dispatchهای اضافه به‌ترتیب صف می‌شوند
+concurrency:
+  group: bot-worker
+  cancel-in-progress: false
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: نصب ffmpeg و کتابخانه‌های PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libcairo2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: نصب وابستگی‌ها
+        run: pip install -r requirements.txt
+
+      - name: اجرای راننده (کشیدن صف تا خاموشی)
+        run: python bot_worker.py
+        env:
+          API_ID: ${{ secrets.API_ID }}
+          API_HASH: ${{ secrets.API_HASH }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_ID: ${{ secrets.ADMIN_ID }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          BANNED_GIST_ID: ${{ secrets.BANNED_GIST_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY_BACKUP: ${{ secrets.OPENROUTER_API_KEY_BACKUP }}
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          WORKER_SECRET: ${{ secrets.WORKER_SECRET }}
+          FIRST_TASK: ${{ github.event.inputs.task || toJSON(github.event.client_payload.task) }}
