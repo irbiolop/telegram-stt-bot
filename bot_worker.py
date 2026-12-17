@@ -99,6 +99,82 @@ async def safe_edit(msg, text: str):
 
 
 # =========================================================
+#  دانلود مقاوم — ادامه از همان بایتِ قطع (ضد تایم‌اوتِ سرورهای تلگرام)
+# =========================================================
+DL_REQUEST_SIZE = 512 * 1024   # حجم هر درخواست GetFile (سقف مجاز MTProto)
+DL_STALL_LIMIT = 40            # سقف «ادامه از همان نقطه» قبل از تسلیم
+DL_DEADLINE = 90 * 60          # سقف کل زمان دانلود (ثانیه) — داخل سقف ۱۲۰ دقیقه‌ای جاب
+
+
+async def robust_download_media(msg, path: str, progress_callback=None):
+    """
+    وقتی تلگرام وسط دانلود تایم‌اوت می‌دهد (محدودیت سروری DC — معمولاً بعد
+    از چند صد مگابایت دانلود در یک ساعت)، تله‌تون بعد از ۶ تلاش ناموفق کل
+    دانلود را می‌کُشد و از صفر باید شروع کرد. این تابع فایل را به‌صورت
+    استریمی می‌گیرد و هر بار جریان قطع شد، از همان آفست ادامه می‌دهد.
+    """
+    doc = getattr(msg, "document", None)
+    if doc is None:
+        return await msg.download_media(file=path, progress_callback=progress_callback)
+
+    total = int(getattr(doc, "size", 0) or 0)
+    if total <= 0:
+        return await msg.download_media(file=path, progress_callback=progress_callback)
+
+    t0 = time.time()
+    written = 0
+    stalls = 0
+    log.info(f"🛜 دانلود مقاوم آغاز شد: {total / (1024 * 1024):.0f}MB")
+    with open(path, "wb") as f:
+        while written < total:
+            if time.time() - t0 > DL_DEADLINE:
+                raise TimeoutError(
+                    f"download exceeded {DL_DEADLINE // 60}min at {written / (1024 * 1024):.0f}MB")
+            before = written
+            try:
+                it = client.iter_download(
+                    doc, offset=written, request_size=DL_REQUEST_SIZE, file_size=total)
+                async for chunk in it:
+                    f.write(chunk)
+                    written += len(chunk)
+                    if progress_callback:
+                        try:
+                            progress_callback(written, total)
+                        except Exception:
+                            pass
+            except Exception as e:
+                stalls += 1
+                if stalls > DL_STALL_LIMIT:
+                    raise
+                wait = min(15 + 10 * stalls, 90)
+                log.warning(
+                    f"⏸ قطع جریان در {written / (1024 * 1024):.0f}MB — ادامه از همان نقطه پس از {wait}s "
+                    f"(تلاش {stalls}/{DL_STALL_LIMIT}): {type(e).__name__}: {str(e)[:120]}")
+                f.flush()
+                await asyncio.sleep(wait)
+                continue
+            if written >= total:
+                break
+            gained = written - before
+            if gained == 0:
+                stalls += 1
+                if stalls > DL_STALL_LIMIT:
+                    raise TimeoutError(f"no progress at {written} bytes")
+                wait = min(15 + 10 * stalls, 90)
+                log.warning(
+                    f"⏸ جریان بدون داده در {written / (1024 * 1024):.0f}MB — ادامه پس از {wait}s "
+                    f"({stalls}/{DL_STALL_LIMIT})")
+                await asyncio.sleep(wait)
+            else:
+                stalls = 0
+    fsize = os.path.getsize(path)
+    if fsize != total:
+        raise ValueError(f"دانلود ناقص ماند: {fsize} از {total} بایت")
+    log.info(f"✅ دانلود مقاوم کامل شد در {time.time() - t0:.0f}s")
+    return path
+
+
+# =========================================================
 #  هستهٔ تبدیل — اقتباس از botcore.process_file (بدون دکمهٔ جزوهٔ داخل چت؛
 #  دکمه با res_id ورکر زده می‌شود تا بعد از خاموشی جاب هم کار کند)
 # =========================================================
@@ -279,7 +355,7 @@ async def handle_task(t: dict):
                     mb = current / (1024 * 1024)
                     asyncio.ensure_future(safe_edit(status, f"در حال دریافت فایل... {pct:.0f}٪ ({mb:.0f}MB)"))
 
-            await msg.download_media(file=src_path, progress_callback=dl_progress)
+            await robust_download_media(msg, src_path, dl_progress)
             await safe_edit(status, "فایل دریافت شد ✅")
             log.info(f"📥 دانلود شد: {display_name} ({size_mb:.0f}MB)")
             admin_log(f"▶️ تبدیل آغاز شد: «{display_name[:50]}» | زبان: {lang_code} | "
