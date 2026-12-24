@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزوهٔ پتانسیل غشای سلول و معادلهٔ گلدمن–هاجکین–کاتز</title>
+<style>
+:root{--accent:#1e3a8a;--accent2:#a16207;--head-bg:#ebedf9;--card-bg:#f6f7fc;--border:#c8cfee;--quote-bg:#eff1fa;--hl:#fdeeb0;}
+
+@page{
+  size: A4;
+  margin: 16mm 14mm;
+}
+
+html{
+  background:#ffffff;
+}
+
+body{
+  margin:0 auto;
+  max-width:850px;
+  padding:26px 30px 38px;
+  background:#ffffff;
+  color:#1c2733;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  font-size:11pt;
+  line-height:1.9;
+  box-sizing:border-box;
+}
+
+h1,h2,h3,p,ul,ol,li,table,blockquote,div,section,header{
+  box-sizing:border-box;
+}
+
+.cover{
+  position:relative;
+  margin:0 0 28px;
+  padding:34px 30px 28px;
+  border:1px solid var(--border);
+  border-radius:26px;
+  background:linear-gradient(135deg,#ffffff 0%,var(--card-bg) 100%);
+  box-shadow:0 8px 24px rgba(30,58,138,0.08);
+  overflow:hidden;
+}
+
+.cover::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:6px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+.cover h1{
+  margin:0 0 12px;
+  color:var(--accent);
+  font-size:19pt;
+  line-height:1.6;
+  font-weight:800;
+}
+
+.cover .sub{
+  margin:0 0 16px;
+  color:#1c2733;
+  font-size:11.3pt;
+  line-height:1.9;
+}
+
+.cover .badge{
+  display:inline-block;
+  margin:0 0 0 8px;
+  padding:3px 12px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--head-bg);
+  color:var(--accent);
+  font-size:9.6pt;
+  font-weight:700;
+}
+
+.chapter{
+  margin:0 0 30px;
+  padding:24px 26px 22px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:#ffffff;
+  box-shadow:0 4px 16px rgba(30,58,138,0.05);
+}
+
+.chapter h2{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 12px;
+  padding:0 0 10px;
+  border-bottom:2px solid var(--border);
+  color:var(--accent);
+  font-size:15pt;
+  line-height:1.7;
+  font-weight:800;
+}
+
+.chapter-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:30px;
+  height:30px;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:var(--head-bg);
+  color:var(--accent);
+  font-size:12.5pt;
+  font-weight:800;
+  line-height:1;
+}
+
+.chapter h3{
+  margin:20px 0 7px;
+  color:var(--accent2);
+  font-size:12.5pt;
+  line-height:1.7;
+  font-weight:800;
+}
+
+.chapter p{
+  margin:0 0 11px;
+  text-align:justify;
+}
+
+.chapter ul,
+.chapter ol{
+  margin:8px 0 14px;
+  padding-right:24px;
+}
+
+.chapter li{
+  margin:0 0 5px;
+}
+
+strong{
+  font-weight:800;
+}
+
+mark{
+  padding:1px 5px;
+  border-radius:5px;
+  background:var(--hl);
+  color:inherit;
+}
+
+blockquote{
+  margin:16px 0;
+  padding:15px 18px;
+  border-right:4px solid var(--accent2);
+  border-radius:16px;
+  background:var(--quote-bg);
+  color:#1c2733;
+  font-size:11pt;
+  line-height:1.9;
+}
+
+blockquote p{
+  margin:0;
+  text-align:justify;
+}
+
+.box{
+  margin:16px 0;
+  padding:14px 17px 12px;
+  border:1px solid var(--border);
+  border-right:4px solid var(--accent);
+  border-radius:16px;
+  background:var(--card-bg);
+  break-inside:avoid;
+}
+
+.box-t{
+  margin:0 0 5px;
+  color:var(--accent);
+  font-size:11pt;
+  font-weight:800;
+  line-height:1.7;
+}
+
+.box p{
+  margin:0 0 6px;
+}
+
+.box p:last-child,
+.box ul:last-child,
+.box ol:last-child{
+  margin-bottom:0;
+}
+
+.box.example{
+  background:#ffffff;
+}
+
+.box.warning{
+  border-right-color:var(--accent2);
+}
+
+.box.warning .box-t{
+  color:var(--accent2);
+}
+
+.box.summary{
+  background:var(--quote-bg);
+}
+
+.tbl{
+  width:100%;
+  margin:14px 0 18px;
+  border-collapse:collapse;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  font-size:9.8pt;
+  line-height:1.8;
+  table-layout:fixed;
+  word-wrap:break-word;
+}
+
+.tbl th{
+  padding:9px 10px;
+  border:1px solid var(--border);
+  background:var(--head-bg);
+  color:var(--accent);
+  font-weight:800;
+  text-align:right;
+}
+
+.tbl td{
+  padding:8px 10px;
+  border:1px solid var(--border);
+  vertical-align:top;
+  text-align:right;
+}
+
+.tbl tbody tr:nth-child(even) td{
+  background:var(--card-bg);
+}
+
+.mindmap{
+  margin:18px 0;
+  padding:16px;
+  border:1px dashed var(--border);
+  border-radius:20px;
+  background:var(--card-bg);
+  break-inside:avoid;
+}
+
+.mindmap-title{
+  margin:0 0 12px;
+  color:var(--accent);
+  font-size:11.3pt;
+  font-weight:800;
+  text-align:center;
+}
+
+.mindmap-center{
+  display:table;
+  max-width:100%;
+  margin:0 auto 12px;
+  padding:8px 18px;
+  border:2px solid var(--accent);
+  border-radius:999px;
+  background:var(--head-bg);
+  color:var(--accent);
+  font-weight:800;
+  text-align:center;
+}
+
+.branch-row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.branch{
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#ffffff;
+  text-align:center;
+  font-size:10pt;
+  line-height:1.8;
+}
+
+.branch b{
+  display:block;
+  color:var(--accent);
+  font-size:10.5pt;
+}
+
+.factors{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0 18px;
+  break-inside:avoid;
+}
+
+.factor{
+  padding:14px 13px 12px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--card-bg);
+  text-align:center;
+}
+
+.factor .num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  margin:0 0 6px;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:var(--head-bg);
+  color:var(--accent);
+  font-weight:800;
+  font-size:11pt;
+}
+
+.factor .ft{
+  display:block;
+  margin:0 0 5px;
+  color:var(--accent);
+  font-size:11pt;
+  font-weight:800;
+  line-height:1.7;
+}
+
+.factor p{
+  margin:0;
+  font-size:10pt;
+  line-height:1.8;
+  text-align:center;
+}
+
+.formula{
+  margin:16px 0;
+  padding:16px 18px;
+  border:1px solid var(--border);
+  border-right:4px solid var(--accent);
+  border-radius:18px;
+  background:var(--card-bg);
+  text-align:center;
+  font-size:11.3pt;
+  line-height:2;
+  font-weight:800;
+  color:var(--accent);
+  break-inside:avoid;
+}
+
+.formula .f-desc{
+  display:block;
+  margin-top:6px;
+  color:#1c2733;
+  font-size:10pt;
+  font-weight:400;
+  line-height:1.8;
+}
+
+.scale{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0 18px;
+  break-inside:avoid;
+}
+
+.scale-item{
+  padding:13px 10px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:#ffffff;
+  text-align:center;
+  line-height:1.8;
+}
+
+.scale-item .big{
+  display:block;
+  color:var(--accent);
+  font-size:14pt;
+  font-weight:800;
+}
+
+.scale-item .lbl{
+  display:block;
+  font-size:10pt;
+}
+
+.scale-item.current{
+  background:var(--quote-bg);
+  border:2px solid var(--accent);
+}
+
+.chapter p:first-of-type{
+  margin-top:0;
+}
+
+.final-table{
+  margin-top:16px;
+}
+
+.small-note{
+  margin:8px 0 0;
+  color:#1c2733;
+  font-size:10pt;
+}
+
+@media screen and (max-width:640px){
+  body{
+    padding:18px 14px 28px;
+  }
+  .chapter{
+    padding:20px 16px 18px;
+  }
+  .factors,
+  .scale{
+    grid-template-columns:1fr;
+  }
+  .branch-row{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <span class="badge">جزوهٔ درسی فیزیولوژی غشا</span>
+  <span class="badge">پتانسیل غشا و تعادل یونی</span>
+  <h1>پتانسیل غشای سلول و معادلهٔ گلدمن–هاجکین–کاتز</h1>
+  <p class="sub">از پتانسیل انتشاری یک یون تا برآیند چند یون و تبیین نقش یون پتاسیم در پتانسیل استراحت غشا</p>
+</header>
+
+<section class="chapter">
+  <h2><span class="chapter-num">۱</span> از معادلهٔ نرنست تا معادلهٔ گلدمن–هاجکین–کاتز</h2>
+  <p>در غشای سلول، چندین یون در دو سوی غشا، یعنی در سمت داخل و سمت خارج سلول، حضور دارند. بنابراین نمی‌توان فقط یکی از یون‌ها را بررسی کرد و به‌تنهایی دربارهٔ پتانسیل غشا تصمیم گرفت. در این بخش می‌بینیم چرا معادلهٔ نرنست برای این وضعیت کافی نیست و چگونه معادلهٔ گلدمن–هاجکین–کاتز برای محاسبهٔ برآیند چند یون به‌کار می‌آید.</p>
+
+  <h3>محدودیت معادلهٔ نرنست</h3>
+  <p>بر پایهٔ معادلهٔ نرنست، تنها پتانسیل انتشاری‌ای بررسی و محاسبه می‌شود که حاصل انتشار <mark>فقط یک یون</mark> از غشا باشد. در واقع معادلهٔ نرنست به ما پتانسیل انتشاری یک یون معین را می‌دهد، نه برآیند چند یون را.</p>
+  <p>اما در غشای سلول ما با چندین یون روبه‌رو هستیم و می‌خواهیم ببینیم برآیند این چند یون چه پتانسیلی را برای غشا می‌تواند ثبت کند. پس با پتانسیل نرنست نمی‌توان این وضعیت را بررسی کرد.</p>
+
+  <h3>معادلهٔ گلدمن–هاجکین–کاتز</h3>
+  <p>به همین دلیل، چند دانشمند دیگر به نام‌های <strong>گلدمن</strong>، <strong>هاجکین</strong> و <strong>کاتز</strong> یک معادله یا فرمول طراحی کردند که با نام‌های <strong>معادلهٔ گلدمن</strong> و <strong>معادلهٔ گلدمن–هاجکین–کاتز</strong> شناخته می‌شود.</p>
+  <p>طبق این معادله، اگر غشا به‌طور هم‌زمان به چندین یون مختلف نفوذپذیری داشته باشد، پتانسیلی که برای غشا ثبت می‌شود به <mark>سه عامل</mark> بستگی دارد. این سه عامل در فصل بعد به‌تفصیل بررسی می‌شوند.</p>
+
+  <div class="mindmap">
+    <div class="mindmap-title">نقشهٔ ذهنی گذار از یک یون به چند یون</div>
+    <div class="mindmap-center">پتانسیل غشای سلول با چند یون</div>
+    <div class="branch-row">
+      <div class="branch">
+        <b>معادلهٔ نرنست</b>
+        فقط پتانسیل انتشاری حاصل از انتشار یک یون را محاسبه می‌کند و برای برآیند چند یون کافی نیست.
+      </div>
+      <div class="branch">
+        <b>معادلهٔ گلدمن–هاجکین–کاتز</b>
+        پتانسیل غشا را هنگامی که غشا به چندین یون به‌طور هم‌زمان نفوذپذیر است، بررسی می‌کند.
+      </div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>موضوع مقایسه</th>
+        <th>معادلهٔ نرنست</th>
+        <th>معادلهٔ گلدمن–هاجکین–کاتز</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>دامنهٔ بررسی</td>
+        <td>فقط یک یون</td>
+        <td>چندین یون به‌طور هم‌زمان</td>
+      </tr>
+      <tr>
+        <td>نوع پتانسیل</td>
+        <td>پتانسیل انتشاری حاصل از انتشار فقط یک یون از غشا</td>
+        <td>پتانسیل انتشاری غشا در حالتی که غشا به چندین یون مختلف نفوذپذیری دارد</td>
+      </tr>
+      <tr>
+        <td>تناسب با غشای سلول</td>
+        <td>برای بررسی برآیند چند یون کافی نیست</td>
+        <td>برای بررسی برآیند چند یون و تعیین پتانسیل ثبت‌شده برای غشا به‌کار می‌رود</td>
+      </tr>
+      <tr>
+        <td>عوامل مؤثر</td>
+        <td>پتانسیل انتشاری یون مورد بررسی</td>
+        <td>بار الکتریکی و قطبیت یون‌ها، نفوذپذیری غشا نسبت به هر یون و غلظت یون در داخل نسبت به خارج سلول</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box tip">
+    <div class="box-t">نکتهٔ کلیدی</div>
+    <p>هرگاه غشا به‌طور هم‌زمان به چندین یون نفوذپذیری داشته باشد، برای بررسی پتانسیل غشا باید به سراغ معادلهٔ گلدمن–هاجکین–کاتز رفت؛ زیرا معادلهٔ نرنست فقط وضعیت یک یون را پوشش می‌دهد.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="chapter-num">۲</span> سه عامل تعیین‌کنندهٔ پتانسیل غشا در معادلهٔ گلدمن–هاجکین–کاتز</h2>
+  <p>طبق معادلهٔ گلدمن–هاجکین–کاتز، پتانسیلی که در حضور چندین یون برای غشا ثبت می‌شود به سه عامل وابسته است. این سه عامل در واقع همان اجزایی هستند که در فرمول محاسبهٔ نیروی محرکهٔ الکتریکی نیز ظاهر می‌شوند.</p>
+
+  <div class="factors">
+    <div class="factor">
+      <span class="num">۱</span>
+      <span class="ft">میزان و قطبیت بار الکتریکی</span>
+      <p>هر یون ممکن است بار مثبت داشته باشد یا بار منفی؛ میزان و قطبیت بار الکتریکی هر یون در پتانسیل غشا اثر می‌گذارد.</p>
+    </div>
+    <div class="factor">
+      <span class="num">۲</span>
+      <span class="ft">نفوذپذیری غشا نسبت به یون</span>
+      <p>اگر غشا نسبت به یونی نفوذپذیر نباشد، آن یون هیچ سهمی در ایجاد پتانسیل غشایی نخواهد داشت.</p>
+    </div>
+    <div class="factor">
+      <span class="num">۳</span>
+      <span class="ft">غلظت یون در داخل نسبت به خارج</span>
+      <p>غلظت هر یون در داخل سلول در مقایسه با غلظت همان یون در خارج سلول، عامل سوم تعیین‌کننده است.</p>
+    </div>
+  </div>
+
+  <h3>۱. میزان و قطبیت بار الکتریکی یون</h3>
+  <p>نخستین عامل، میزان و قطبیت بار الکتریکی هر یون است؛ یعنی این پرسش مطرح می‌شود که یون مورد نظر بار مثبت دارد یا بار منفی. بنابراین قطبیت بار الکتریکی یون‌ها در ایجاد پتانسیل غشا اهمیت زیادی دارد.</p>
+
+  <h3>۲. نفوذپذیری غشا نسبت به یون</h3>
+  <p>دومین عامل، نفوذپذیری غشا نسبت به آن یون است. اگر غشای ما نسبت به یک یون نفوذپذیر نباشد، آن یون هیچ سهمی در ایجاد پتانسیل غشایی نخواهد داشت. پس نفوذپذیری غشا نسبت به هر یک از یون‌ها، عامل بسیار مهمی در ایجاد پتانسیل غشا است.</p>
+  <div class="box warning">
+    <div class="box-t">مثال مهم: یون کلسیم</div>
+    <p>غشای سلول نسبت به یون کلسیم نفوذپذیری ندارد. به همین دلیل، کلسیم نمی‌تواند در پتانسیل استراحت نقش داشته باشد. این مثال نشان می‌دهد که حتی اگر یونی در اطراف غشا وجود داشته باشد، بدون نفوذپذیری غشا نسبت به آن، سهمی در پتانسیل غشایی ندارد.</p>
+  </div>
+
+  <h3>۳. غلظت یون در داخل نسبت به خارج سلول</h3>
+  <p>سومین عامل، غلظت یون در داخل سلول نسبت به خارج سلول است. به بیان دیگر، برای هر یون باید غلظت آن در دو سوی غشا، یعنی در داخل و خارج سلول، با هم مقایسه شود.</p>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>عامل</th>
+        <th>پرسش کلیدی</th>
+        <th>اثر یا مثال در متن</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>میزان و قطبیت بار الکتریکی یون</td>
+        <td>یون بار مثبت دارد یا بار منفی؟</td>
+        <td>قطبیت بار الکتریکی یون‌ها در ایجاد پتانسیل غشا خیلی مهم است.</td>
+      </tr>
+      <tr>
+        <td>نفوذپذیری غشا نسبت به یون</td>
+        <td>غشا نسبت به این یون نفوذپذیر است یا نه؟</td>
+        <td>اگر غشا نفوذپذیر نباشد، آن یون هیچ سهمی در پتانسیل غشایی ندارد؛ مانند یون کلسیم که در پتانسیل استراحت نقشی ندارد.</td>
+      </tr>
+      <tr>
+        <td>غلظت یون در داخل نسبت به خارج سلول</td>
+        <td>غلظت یون در دو سوی غشا چه نسبتی دارد؟</td>
+        <td>پتانسیل غشا بر اساس غلظت یون‌ها در داخل و خارج سلول بررسی می‌شود.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>فرمول نیروی محرکهٔ الکتریکی</h3>
+  <p>از معادلهٔ گلدمن–هاجکین–کاتز، فرمولی به دست می‌آید که <strong>الکتروموتی فورس</strong> یا <strong>نیروی محرکهٔ الکتریکی</strong> را نشان می‌دهد. این فرمول برای حالتی است که غشا به چندین یون مختلف نفوذپذیری دارد و پتانسیل انتشاری غشا را در چنین وضعیتی بیان می‌کند.</p>
+
+  <div class="formula">
+    نیروی محرکهٔ الکتریکی (EMF) = <mark>−۶۱</mark> × لگاریتم غلظت‌های یون‌ها × میزان نفوذپذیری غشا نسبت به یون‌های پتاسیم، سدیم و کلر
+    <span class="f-desc">در این رابطه، غلظت یون‌ها و نفوذپذیری غشا نسبت به یون‌های پتاسیم، سدیم و کلر وارد محاسبه می‌شوند.</span>
+  </div>
+
+  <div class="box example">
+    <div class="box-t">جمع‌بندی عوامل در یک نگاه</div>
+    <p>معادلهٔ گلدمن–هاجکین–کاتز به ما امکان می‌دهد پتانسیل غشا را هنگامی که غشا نسبت به چندین یون نفوذپذیر است، بر اساس سه پایه بررسی کنیم: غلظت یون‌ها در داخل و خارج سلول، قطبیت بار الکتریکی یون‌ها و نفوذپذیری غشا نسبت به یون‌ها.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="chapter-num">۳</span> سه یون اصلی مؤثر در پتانسیل غشای همهٔ سلول‌ها</h2>
+  <p>طبق فرمول معادلهٔ گلدمن–هاجکین–کاتز، سه یون در ایجاد پتانسیل غشا در تمامی سلول‌های بدن سهم دارند. این موضوع چه در سلول عصبی، چه در سلول عضلانی و چه در سلول‌های غیرعضلانی یا غیرعصبی برقرار است.</p>
+
+  <h3>یون‌های سدیم، پتاسیم و کلر</h3>
+  <p>سه یون مهمی که در ایجاد پتانسیل غشا تأثیرگذارند، به ترتیب <strong>سدیم</strong>، <strong>پتاسیم</strong> و <strong>کلر</strong> هستند. بقیهٔ یون‌ها در این معادله آورده نشده‌اند؛ یعنی غشا نسبت به آن‌ها نفوذپذیری ندارد و بنابراین آن‌ها در ایجاد پتانسیل غشایی هیچ‌گونه سهمی ندارند.</p>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>یون</th>
+        <th>جایگاه در میان سه یون اصلی</th>
+        <th>نقش در پتانسیل غشا</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>سدیم (Na<sup>+</sup>)</td>
+        <td>یون اول</td>
+        <td>یکی از سه یون مؤثر در ایجاد پتانسیل غشا در تمام سلول‌های بدن است و سهم آن می‌تواند بیشتر از کلر باشد.</td>
+      </tr>
+      <tr>
+        <td>پتاسیم (K<sup>+</sup>)</td>
+        <td>یون دوم</td>
+        <td>یکی از سه یون مؤثر در ایجاد پتانسیل غشا در تمام سلول‌های بدن است و سهم آن می‌تواند بیشتر از کلر باشد.</td>
+      </tr>
+      <tr>
+        <td>کلر (Cl<sup>−</sup>)</td>
+        <td>یون سوم</td>
+        <td>می‌تواند در ایجاد پتانسیل غشا نقش داشته باشد، اما سهم یون‌های سدیم و پتاسیم می‌تواند بیشتر از کلر باشد.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>چرا بقیهٔ یون‌ها در محاسبه نیامده‌اند؟</h3>
+  <p>بقیهٔ یون‌ها در معادله آورده نشده‌اند، چون غشا نسبت به آن‌ها نفوذپذیری ندارد. یونی که غشا نسبت به آن نفوذپذیر نباشد، هیچ سهمی در ایجاد پتانسیل غشایی نخواهد داشت؛ همان اصلی که پیش‌تر در بحث عامل نفوذپذیری دیدیم.</p>
+
+  <h3>جایگاه کلر در مقایسه با سدیم و پتاسیم</h3>
+  <p>درست است که کلر هم می‌تواند در ایجاد پتانسیل غشا نقش داشته باشد، اما سهم یون‌های سدیم و پتاسیم می‌تواند بیشتر از کلر باشد. به همین دلیل، در بررسی سهم یون‌ها در پتانسیل غشا و پتانسیل استراحت، سدیم و پتاسیم جایگاه برجسته‌تری دارند.</p>
+
+  <blockquote>
+    <p>نفوذپذیری غشا به هر یک از یون‌ها در ایجاد پتانسیل غشا خیلی مهم است و قطبیت یون‌ها نیز خیلی مهم است؛ درست است که کلر هم می‌تواند نقش داشته باشد، اما سهم یون‌های سدیم و پتاسیم می‌تواند بیشتر از کلر باشد.</p>
+  </blockquote>
+
+  <div class="box tip">
+    <div class="box-t">نکتهٔ مهم</div>
+    <p>بر طبق معادلهٔ گلدمن–هاجکین–کاتز، وقتی غشا نسبت به چندین یون نفوذپذیر است، می‌توان پتانسیل غشا را بر اساس سه چیز بررسی کرد: غلظت یون‌ها در داخل و خارج سلول، قطبیت بار الکتریکی یون‌ها و نفوذپذیری غشا نسبت به یون‌ها.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="chapter-num">۴</span> تفسیر عدد منفی ۸۶ میلی‌ولت و نتیجه‌گیری</h2>
+  <p>طبق فرمول معادلهٔ گلدمن–هاجکین–کاتز، عددی که برای پتانسیل غشا به دست می‌آید برابر با منفی ۸۶ میلی‌ولت است. در این بخش بررسی می‌کنیم این عدد چگونه به دست آمده، چرا منفی است و به پتانسیل تعادلی کدام یون نزدیک‌تر است.</p>
+
+  <h3>عدد به‌دست‌آمده از فرمول</h3>
+  <p>وقتی غشا به چندین یون نفوذپذیر است و فرمول را به‌کار می‌بریم، مقدار عددی پتانسیلی که برای غشا به دست می‌آید <mark>منفی ۸۶ میلی‌ولت</mark> است. پرسش این است که این منفی ۸۶ میلی‌ولت چگونه به دست آمده، چرا این مقدار منفی است و این مقدار منفی به پتانسیل تعادلی کدام یون نزدیک‌تر است: سدیم یا پتاسیم؟</p>
+
+  <h3>مقایسه با پتانسیل‌های تعادلی یون‌ها</h3>
+  <p>پاسخ این پرسش با مقایسهٔ عدد منفی ۸۶ میلی‌ولت با پتانسیل‌های تعادلی یون‌ها روشن می‌شود. پتانسیل تعادلی یون پتاسیم برابر با منفی ۹۴ میلی‌ولت است، در حالی که پتانسیل تعادلی یون سدیم برابر با مثبت ۶۱ میلی‌ولت است.</p>
+  <p>در اینجا غشای ما به چندین یون نفوذپذیر است و مقداری که به دست آمده، یعنی پتانسیلی که ثبت شده‌است، تقریباً نزدیک به پتانسیل تعادلی یون پتاسیم است. به‌طور مشخص، منفی ۸۶ میلی‌ولت به منفی ۹۴ میلی‌ولت پتاسیم نزدیک‌تر است تا به مثبت ۶۱ میلی‌ولت سدیم.</p>
+
+  <div class="scale">
+    <div class="scale-item">
+      <span class="lbl">پتانسیل تعادلی پتاسیم</span>
+      <span class="big">−۹۴ میلی‌ولت</span>
+    </div>
+    <div class="scale-item current">
+      <span class="lbl">پتانسیل محاسبه‌شده برای غشا</span>
+      <span class="big">−۸۶ میلی‌ولت</span>
+    </div>
+    <div class="scale-item">
+      <span class="lbl">پتانسیل تعادلی سدیم</span>
+      <span class="big">+۶۱ میلی‌ولت</span>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>یون</th>
+        <th>پتانسیل تعادلی</th>
+        <th>نسبت با عدد منفی ۸۶ میلی‌ولت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>پتاسیم (K<sup>+</sup>)</td>
+        <td>منفی ۹۴ میلی‌ولت</td>
+        <td>نزدیک‌تر؛ عدد محاسبه‌شده به پتانسیل تعادلی پتاسیم نزدیک است.</td>
+      </tr>
+      <tr>
+        <td>سدیم (Na<sup>+</sup>)</td>
+        <td>مثبت ۶۱ میلی‌ولت</td>
+        <td>دورتر؛ عدد محاسبه‌شده از پتانسیل تعادلی سدیم فاصله بیشتری دارد.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>چرا عدد منفی ۸۶ میلی‌ولت به پتاسیم نسبت داده می‌شود؟</h3>
+  <p>مشخص است که این مقدار به یون پتاسیم نزدیک‌تر است. دلیل آن این است که پتانسیل تعادلی یون پتاسیم برابر با منفی ۹۴ میلی‌ولت بود، در حالی که پتانسیل تعادلی سدیم مثبت ۶۱ میلی‌ولت است. مقدار منفی ۸۶ میلی‌ولت به منفی ۹۴ میلی‌ولت پتاسیم نزدیک‌تر است تا به مثبت ۶۱ میلی‌ولت سدیم.</p>
+
+  <h3>نتیجه‌گیری نهایی</h3>
+  <p>بنابراین می‌توان نتیجه‌گیری کرد که یون پتاسیم سهم بیشتری را در ایجاد پتانسیل غشا، از جمله پتانسیل استراحت غشای سلول، می‌تواند داشته باشد. این نتیجه با نزدیکی پتانسیل محاسبه‌شدهٔ غشا، یعنی منفی ۸۶ میلی‌ولت، به پتانسیل تعادلی پتاسیم، یعنی منفی ۹۴ میلی‌ولت، هم‌خوانی دارد.</p>
+
+  <div class="box summary">
+    <div class="box-t">نتیجهٔ نهایی محاسبه</div>
+    <p>در غشایی که به چندین یون نفوذپذیر است، پتانسیل ثبت‌شده از معادلهٔ گلدمن–هاجکین–کاتز منفی ۸۶ میلی‌ولت به دست می‌آید. این مقدار به پتانسیل تعادلی یون پتاسیم، یعنی منفی ۹۴ میلی‌ولت، نزدیک‌تر از پتانسیل تعادلی سدیم، یعنی مثبت ۶۱ میلی‌ولت است؛ پس سهم پتاسیم در پتانسیل غشا و پتانسیل استراحت بیشتر است.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="chapter-num">۵</span> جمع‌بندی پایانی</h2>
+  <p>در این جزوه دیدیم که بررسی پتانسیل غشای سلول با یک یون کافی نیست و باید برآیند چند یون را در نظر گرفت. معادلهٔ گلدمن–هاجکین–کاتز این امکان را فراهم می‌کند و با سه عامل بار الکتریکی، نفوذپذیری غشا و غلظت یون‌ها، پتانسیل غشا را در غشای چند یونی توضیح می‌دهد.</p>
+
+  <div class="box summary">
+    <div class="box-t">جمع‌بندی درس</div>
+    <ul>
+      <li>در دو سوی غشای سلول چندین یون وجود دارد و نمی‌توان تنها یک یون را بررسی کرد.</li>
+      <li>معادلهٔ نرنست فقط پتانسیل انتشاری حاصل از انتشار یک یون را محاسبه می‌کند و برای برآیند چند یون کافی نیست.</li>
+      <li>معادلهٔ گلدمن–هاجکین–کاتز برای حالتی است که غشا به چندین یون مختلف به‌طور هم‌زمان نفوذپذیری داشته باشد.</li>
+      <li>پتانسیل غشا در این حالت به سه عامل بستگی دارد: میزان و قطبیت بار الکتریکی هر یون، نفوذپذیری غشا نسبت به آن یون و غلظت یون در داخل نسبت به خارج سلول.</li>
+      <li>اگر غشا نسبت به یونی نفوذپذیر نباشد، آن یون هیچ سهمی در پتانسیل غشایی ندارد؛ نمونهٔ آن یون کلسیم است که در پتانسیل استراحت نقشی ندارد.</li>
+      <li>سه یون اصلی مؤثر در پتانسیل غشای تمام سلول‌های بدن، سدیم، پتاسیم و کلر هستند؛ با این حال سهم سدیم و پتاسیم می‌تواند بیشتر از کلر باشد.</li>
+      <li>فرمول نیروی محرکهٔ الکتریکی از معادلهٔ گلدمن–هاجکین–کاتز به دست می‌آید و در آن منفی ۶۱، لگاریتم غلظت‌های یون‌ها و میزان نفوذپذیری غشا نسبت به یون‌های پتاسیم، سدیم و کلر وارد می‌شوند.</li>
+      <li>مقدار عددی به‌دست‌آمده از فرمول منفی ۸۶ میلی‌ولت است.</li>
+      <li>پتانسیل تعادلی پتاسیم منفی ۹۴ میلی‌ولت و پتانسیل تعادلی سدیم مثبت ۶۱ میلی‌ولت است؛ بنابراین منفی ۸۶ میلی‌ولت به پتاسیم نزدیک‌تر است.</li>
+      <li>یون پتاسیم سهم بیشتری در ایجاد پتانسیل غشا، از جمله پتانسیل استراحت غشای سلول، دارد.</li>
+    </ul>
+  </div>
+
+  <h3>واژه‌نامهٔ اصطلاحات</h3>
+  <table class="tbl final-table">
+    <thead>
+      <tr>
+        <th>اصطلاح</th>
+        <th>توضیح یک‌خطی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>پتانسیل انتشاری</td>
+        <td>پتانسیلی که در نتیجهٔ انتشار یون از غشا ایجاد می‌شود.</td>
+      </tr>
+      <tr>
+        <td>معادلهٔ نرنست</td>
+        <td>معادله‌ای که پتانسیل انتشاری حاصل از انتشار فقط یک یون را بررسی و محاسبه می‌کند.</td>
+      </tr>
+      <tr>
+        <td>معادلهٔ گلدمن–هاجکین–کاتز</td>
+        <td>معادلهٔ چند یونی که پتانسیل غشا را هنگام نفوذپذیری هم‌زمان به چندین یون مختلف نشان می‌دهد.</td>
+      </tr>
+      <tr>
+        <td>نفوذپذیری غشا</td>
+        <td>توانایی غشا برای عبور دادن یون مورد نظر؛ اگر غشا نسبت به یونی نفوذپذیر نباشد، آن یون سهمی در پتانسیل غشا ندارد.</td>
+      </tr>
+      <tr>
+        <td>قطبیت بار الکتریکی</td>
+        <td>مثبت یا منفی بودن بار الکتریکی یون که در ایجاد پتانسیل غشا اهمیت دارد.</td>
+      </tr>
+      <tr>
+        <td>نیروی محرکهٔ الکتریکی (EMF)</td>
+        <td>الکتروموتی فورس که از فرمول معادلهٔ گلدمن–هاجکین–کاتز به دست می‌آید.</td>
+      </tr>
+      <tr>
+        <td>پتانسیل تعادلی</td>
+        <td>پتانسیل اختصاصی هر یون؛ در این درس برای پتاسیم منفی ۹۴ میلی‌ولت و برای سدیم مثبت ۶۱ میلی‌ولت است.</td>
+      </tr>
+      <tr>
+        <td>پتانسیل استراحت</td>
+        <td>پتانسیل غشای سلول در حالت استراحت که یون پتاسیم سهم بیشتری در ایجاد آن دارد.</td>
+      </tr>
+      <tr>
+        <td>یون کلسیم</td>
+        <td>یونی که غشا نسبت به آن نفوذپذیری ندارد و بنابراین در پتانسیل استراحت نقشی ندارد.</td>
+      </tr>
+      <tr>
+        <td>یون‌های سدیم، پتاسیم و کلر</td>
+        <td>سه یون اصلی مؤثر در ایجاد پتانسیل غشا در تمام سلول‌های بدن؛ با این حال سهم سدیم و پتاسیم می‌تواند بیشتر از کلر باشد.</td>
+      </tr>
+      <tr>
+        <td>عدد منفی ۸۶ میلی‌ولت</td>
+        <td>مقدار عددی پتانسیل غشا که از فرمول معادلهٔ گلدمن–هاجکین–کاتز به دست می‌آید و به پتانسیل تعادلی پتاسیم نزدیک‌تر است.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>
