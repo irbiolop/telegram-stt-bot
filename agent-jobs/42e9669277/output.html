@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>جزوهٔ بررسی متن رونویسی‌شده</title>
+<style>
+:root{
+  --accent:#1e3a8a;
+  --accent2:#a16207;
+  --head-bg:#ebedf9;
+  --card-bg:#f6f7fc;
+  --border:#c8cfee;
+  --quote-bg:#eff1fa;
+  --hl:#fdeeb0;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:#ffffff;
+  color:#1c2733;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  font-size:11pt;
+  line-height:1.9;
+  padding:28px 16px 48px;
+}
+.page{
+  max-width:850px;
+  margin:0 auto;
+}
+header.cover{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px 26px;
+  margin-bottom:30px;
+  border-top:6px solid var(--accent);
+}
+header.cover h1{
+  font-size:19pt;
+  line-height:1.6;
+  color:var(--accent);
+  margin:0 0 8px;
+}
+header.cover .sub{
+  margin:0;
+  color:#1c2733;
+  font-size:10.5pt;
+}
+section.chapter{
+  margin-bottom:34px;
+}
+section.chapter h2{
+  font-size:15pt;
+  color:var(--accent);
+  margin:0 0 12px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.chap-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:30px;
+  height:30px;
+  border-radius:10px;
+  background:var(--accent);
+  color:#ffffff;
+  font-size:11pt;
+  line-height:1;
+  padding:0 8px;
+}
+section.chapter > p{
+  margin:0 0 14px;
+  text-align:justify;
+}
+h3{
+  font-size:12.5pt;
+  color:var(--accent);
+  margin:22px 0 10px;
+  padding-right:12px;
+  border-right:4px solid var(--accent);
+}
+p{
+  margin:0 0 12px;
+  text-align:justify;
+}
+blockquote{
+  margin:16px 0;
+  padding:16px 20px;
+  background:var(--quote-bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  font-size:11.5pt;
+}
+blockquote p{margin:0;}
+mark{
+  background:var(--hl);
+  padding:0 6px;
+  border-radius:5px;
+  color:#1c2733;
+}
+.box{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-right:4px solid var(--accent);
+  border-radius:14px;
+  padding:16px 18px;
+  margin:16px 0;
+}
+.box-t{
+  font-weight:700;
+  color:var(--accent);
+  font-size:11pt;
+  margin-bottom:6px;
+}
+.box p{margin:0 0 8px;}
+.box p:last-child{margin-bottom:0;}
+.box ul{
+  margin:6px 0 0;
+  padding-right:20px;
+}
+.box li{margin-bottom:4px;}
+table.tbl{
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+  font-size:9.8pt;
+  table-layout:fixed;
+}
+table.tbl th,
+table.tbl td{
+  border:1px solid var(--border);
+  padding:9px 12px;
+  text-align:right;
+  vertical-align:top;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
+}
+table.tbl thead th{
+  background:var(--head-bg);
+  color:var(--accent);
+  font-weight:700;
+}
+table.tbl tbody tr:nth-child(even) td{
+  background:var(--card-bg);
+}
+.mindmap{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  margin:18px 0;
+}
+.mindmap-root{
+  display:table;
+  max-width:100%;
+  margin:0 auto 18px;
+  padding:10px 26px;
+  border-radius:14px;
+  background:var(--accent);
+  color:#ffffff;
+  font-weight:700;
+  font-size:12pt;
+  text-align:center;
+}
+.mindmap-branches{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
+}
+.mindmap-branch{
+  flex:1 1 200px;
+  min-width:180px;
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-top:4px solid var(--accent);
+  border-radius:14px;
+  padding:12px 14px;
+}
+.mindmap-branch .branch-t{
+  color:var(--accent);
+  font-weight:700;
+  margin-bottom:4px;
+  font-size:10.5pt;
+}
+.mindmap-branch p{
+  margin:0;
+  font-size:10pt;
+  text-align:right;
+}
+.tree{
+  list-style:none;
+  margin:14px 0;
+  padding:0 6px 0 0;
+}
+.tree li{
+  position:relative;
+  margin:0 0 8px;
+  padding:6px 16px 6px 10px;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.tree ul{
+  list-style:none;
+  margin:8px 0 2px;
+  padding:0 18px 0 0;
+  border-right:2px dashed var(--border);
+}
+.tree ul li{
+  background:#ffffff;
+  font-size:10.2pt;
+}
+.final-glossary td:first-child{
+  width:32%;
+  font-weight:700;
+  color:var(--accent);
+}
+footer.endnote{
+  margin-top:28px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-size:9.8pt;
+  color:#1c2733;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>جزوهٔ متن رونویسی‌شده: واژهٔ «سلام»</h1>
+  <p class="sub">سندی کوتاه برای مرور دقیق و ساختارمند تنها محتوای موجود در فایل رونویسی کلاس.</p>
+</header>
+
+<section class="chapter">
+  <h2><span class="chap-num">۱</span> متن ورودی و دامنهٔ درس</h2>
+  <p>این جزوه بر پایهٔ فایل رونویسی‌شدهٔ جلسه تنظیم شده است. در گام نخست، متن خام به‌طور کامل خوانده شد و سپس همان محتوا بدون افزودن یا کاستن در قالبی مرتب عرضه شده است. هدف این بخش، روشن‌کردن دقیق دامنهٔ آنچه در فایل وجود دارد و آنچه وجود ندارد است.</p>
+
+  <h3>متن خام رونویسی</h3>
+  <p>تمام محتوای فایل ورودی، بدون هیچ جمله یا عبارت دیگری، عبارت زیر است:</p>
+  <blockquote>
+    <p><mark>سلام</mark></p>
+  </blockquote>
+
+  <h3>بررسی دامنهٔ محتوا</h3>
+  <p>برای آنکه تصوری نادرست از حجم مطالب ایجاد نشود، وضعیت محتوایی فایل در جدول زیر به‌صورت شفاف آمده است. این جدول تنها واقعیت‌های قابل مشاهده در خود فایل را گزارش می‌کند.</p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>مورد بررسی</th>
+        <th>وضعیت در فایل ورودی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>تعداد واژه‌ها</td>
+        <td>یک واژه</td>
+      </tr>
+      <tr>
+        <td>متن موجود</td>
+        <td>واژهٔ «سلام»</td>
+      </tr>
+      <tr>
+        <td>جمله یا بند توضیحی</td>
+        <td>وجود ندارد</td>
+      </tr>
+      <tr>
+        <td>تعریف، مثال یا عدد</td>
+        <td>وجود ندارد</td>
+      </tr>
+      <tr>
+        <td>پرسش یا تمرین</td>
+        <td>وجود ندارد</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box tip">
+    <div class="box-t">نکتهٔ مهم</div>
+    <p>در فایل رونویسی‌شده هیچ محتوای درسی، توضیح، مثال یا دادهٔ عددی ثبت نشده است؛ تنها یک واژهٔ آغازین در آن وجود دارد. ازاین‌رو، این جزوه نیز از ساختن مطالب جدید پرهیز می‌کند و فقط همان محتوای محدود را با ساختاری روشن و خوانا ارائه می‌دهد.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="chap-num">۲</span> ساختاردهی واژهٔ «سلام»</h2>
+  <p>در این فصل، تنها عنصر موجود در متن ورودی یعنی واژهٔ «سلام» در مرکز توجه قرار می‌گیرد. چون فایل جز همین یک واژه مطلبی ندارد، تحلیل نیز در همین حد باقی می‌ماند و از هرگونه حدس یا افزودن اطلاعات فراتر از متن خودداری شده است. ساختار زیر جایگاه این واژه را در کل سند نشان می‌دهد.</p>
+
+  <h3>نقشهٔ ذهنی متن</h3>
+  <p>نمودار زیر به‌صورت بصری نشان می‌دهد که کل محتوای ورودی از یک هستهٔ واحد تشکیل شده و هیچ شاخهٔ محتوایی دیگری در آن ثبت نشده است.</p>
+  <div class="mindmap">
+    <div class="mindmap-root">سلام</div>
+    <div class="mindmap-branches">
+      <div class="mindmap-branch">
+        <div class="branch-t">تنها واژهٔ متن</div>
+        <p>کل محتوای فایل ورودی همین یک واژه است.</p>
+      </div>
+      <div class="mindmap-branch">
+        <div class="branch-t">جایگاه در آغاز جلسه</div>
+        <p>این واژه در نخستین سطر فایل ثبت شده است.</p>
+      </div>
+      <div class="mindmap-branch">
+        <div class="branch-t">محتوای تکمیلی</div>
+        <p>پس از این واژه هیچ مطلب دیگری در فایل نیامده است.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>درخت‌وارهٔ محتوا</h3>
+  <p>سلسله‌مراتب زیر همان ساختار بالا را در قالب فهرستی تو در تو نمایش می‌دهد تا مرور آن ساده‌تر باشد.</p>
+  <ul class="tree">
+    <li>
+      متن رونویسی‌شدهٔ جلسه
+      <ul>
+        <li>سطر نخست و تنها سطر: «سلام»</li>
+        <li>سطرهای پس از آن: وجود ندارد</li>
+      </ul>
+    </li>
+    <li>
+      جمع‌بندی محتوایی
+      <ul>
+        <li>یک واژهٔ مستقل</li>
+        <li>بدون جمله‌های توضیحی همراه</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box example">
+    <div class="box-t">مثال از خود متن</div>
+    <p>تنها نمونهٔ قابل ارائه از متن ورودی، خودِ عبارت «سلام» است که در کادر نقل‌قول بالا نیز آورده شد. هیچ مثال دیگری در فایل ثبت نشده است.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="chap-num">۳</span> جمع‌بندی پایانی</h2>
+  <p>مرور کامل فایل ورودی نشان داد که کل محتوای رونویسی‌شده تنها یک واژهٔ «سلام» است. بنابراین این جزوه نیز به همان میزان محتوا دارد و هیچ تعریف، مثال، عدد یا نکتهٔ اضافی خارج از متن به آن افزوده نشده است. اگر متن کامل‌تری از این جلسه در دسترس قرار گیرد، می‌توان همین ساختار را با فصل‌های بیشتر و جدول‌های کامل‌تر گسترش داد.</p>
+
+  <div class="box summary">
+    <div class="box-t">جمع‌بندی در یک نگاه</div>
+    <ul>
+      <li>تنها محتوای فایل ورودی: واژهٔ «سلام».</li>
+      <li>تعداد واژه‌های متن: یک واژه.</li>
+      <li>محتوای توضیحی، مثال یا تمرین در فایل: وجود ندارد.</li>
+      <li>روش این جزوه: ویرایش و ساختاردهی وفادار به متن، بدون افزودن مطلب جدید.</li>
+    </ul>
+  </div>
+
+  <h3>واژه‌نامهٔ اصطلاحات</h3>
+  <table class="tbl final-glossary">
+    <thead>
+      <tr>
+        <th>اصطلاح</th>
+        <th>توضیح یک‌خطی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>رونویسی‌شده</td>
+        <td>متنی که از گفتار ضبط‌شدهٔ کلاس به نوشتار تبدیل شده است.</td>
+      </tr>
+      <tr>
+        <td>متن خام</td>
+        <td>همان محتوای اولیهٔ فایل ورودی پیش از ویرایش و ساختاردهی.</td>
+      </tr>
+      <tr>
+        <td>سلام</td>
+        <td>تنها واژه‌ای که در فایل ورودی ثبت شده است.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="endnote">
+  این جزوه بر پایهٔ متن رونویسی‌شدهٔ موجود تدوین شده و تمام محتوای آن از همان فایل برگرفته است.
+</footer>
+
+</div>
+</body>
+</html>
