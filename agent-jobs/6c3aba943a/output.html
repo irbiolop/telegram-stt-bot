@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>غشای سلولی، انتشار، اسمز و تونیسیته</title>
+<style>
+:root{
+  --accent:#1e3a8a;
+  --accent2:#a16207;
+  --head-bg:#ebedf9;
+  --card-bg:#f6f7fc;
+  --border:#c8cfee;
+  --quote-bg:#eff1fa;
+  --hl:#fdeeb0;
+}
+html,body,header,section,div,p,ul,ol,li,h1,h2,h3,h4,span,mark,blockquote,table,thead,tbody,tr,th,td{box-sizing:border-box;}
+html{background:#ffffff;}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  font-size:11pt;
+  line-height:1.9;
+  color:#1c2733;
+  background:#ffffff;
+  max-width:850px;
+  margin:0 auto;
+  padding:26px 28px 36px;
+  direction:rtl;
+  text-align:right;
+}
+p{margin:0 0 10px;text-align:justify;}
+h1,h2,h3{line-height:1.55;margin:0;font-weight:bold;}
+h1{font-size:19pt;color:var(--accent);}
+h2{font-size:15pt;color:var(--accent);border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:12px;}
+h3{font-size:12.5pt;color:var(--accent);margin:20px 0 8px;padding-right:10px;border-right:3px solid var(--accent2);}
+ul,ol{margin:0 0 12px;padding-right:24px;}
+li{margin:4px 0;}
+mark{background:var(--hl);color:inherit;padding:1px 4px;border-radius:4px;}
+
+.cover{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-right:6px solid var(--accent);
+  border-radius:18px;
+  padding:26px 28px 22px;
+  margin-bottom:26px;
+}
+.cover .kicker{
+  display:inline-block;
+  background:var(--head-bg);
+  color:var(--accent);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:2px 14px;
+  font-size:10pt;
+  margin-bottom:10px;
+}
+.cover .sub{
+  font-size:11pt;
+  margin:8px 0 0;
+  color:#1c2733;
+  text-align:right;
+}
+.cover .line{
+  height:1px;
+  background:var(--border);
+  margin:14px 0 10px;
+}
+.cover .meta{
+  font-size:9.5pt;
+  color:#1c2733;
+  margin:0;
+  text-align:right;
+}
+
+.chapter{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px 24px 16px;
+  margin:0 0 24px;
+}
+.ch-num{
+  display:inline-block;
+  width:30px;
+  height:30px;
+  line-height:30px;
+  text-align:center;
+  border-radius:50%;
+  background:var(--accent);
+  color:#ffffff;
+  font-size:11pt;
+  margin-left:8px;
+  vertical-align:middle;
+}
+.ch-title{
+  display:inline-block;
+  vertical-align:middle;
+}
+.lead{
+  background:var(--quote-bg);
+  border-radius:10px;
+  padding:10px 14px;
+  margin:0 0 14px;
+  text-align:justify;
+}
+
+.box{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-right:4px solid var(--accent);
+  border-radius:12px;
+  padding:12px 16px;
+  margin:12px 0 14px;
+  break-inside:avoid;
+}
+.box-t{
+  font-weight:bold;
+  color:var(--accent);
+  margin-bottom:5px;
+  font-size:10.5pt;
+}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0;}
+.box.warning .box-t,.box.example .box-t{color:var(--accent2);}
+
+blockquote{
+  background:var(--quote-bg);
+  border-right:4px solid var(--accent);
+  border-radius:10px;
+  padding:10px 16px;
+  margin:12px 0 14px;
+  text-align:justify;
+  break-inside:avoid;
+}
+blockquote p{margin:0;}
+
+.tbl-wrap{
+  margin:12px 0 16px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  break-inside:avoid;
+}
+table.tbl{
+  width:100%;
+  border-collapse:collapse;
+  font-size:10pt;
+  line-height:1.75;
+  table-layout:auto;
+}
+table.tbl th{
+  background:var(--head-bg);
+  color:var(--accent);
+  font-weight:bold;
+  border:1px solid var(--border);
+  padding:7px 8px;
+  text-align:right;
+  vertical-align:top;
+}
+table.tbl td{
+  border:1px solid var(--border);
+  padding:7px 8px;
+  vertical-align:top;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+table.tbl tr:nth-child(even) td{background:#ffffff;}
+
+.mindmap{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0 16px;
+  break-inside:avoid;
+}
+.mm-title{text-align:center;font-weight:bold;color:var(--accent);margin-bottom:10px;}
+.mm-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.mm-node{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:9px 10px;
+  text-align:center;
+  font-size:10pt;
+}
+.mm-node b{color:var(--accent);}
+.mm-center{
+  display:table;
+  margin:0 auto 12px;
+  background:var(--hl);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:4px 20px;
+  font-weight:bold;
+  color:var(--accent);
+  text-align:center;
+}
+
+.diagram{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0 16px;
+  break-inside:avoid;
+}
+.diagram-title{
+  text-align:center;
+  font-weight:bold;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.two-chamber{
+  display:grid;
+  grid-template-columns:1fr 90px 1fr;
+  gap:10px;
+  align-items:center;
+}
+.chamber{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 10px;
+  text-align:center;
+  min-height:118px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+.chamber .name{font-weight:bold;color:var(--accent);}
+.chamber .desc{font-size:9.5pt;line-height:1.65;}
+.membrane{
+  border-right:3px dashed var(--accent2);
+  border-left:3px dashed var(--accent2);
+  border-radius:8px;
+  padding:10px 4px;
+  text-align:center;
+  font-size:9.5pt;
+  color:var(--accent);
+  background:var(--quote-bg);
+}
+.arrow-note{
+  text-align:center;
+  font-size:10pt;
+  margin-top:10px;
+  color:var(--accent);
+  font-weight:bold;
+}
+.dots{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px;
+  margin-top:4px;
+}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent2);
+  display:inline-block;
+}
+.flow{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  align-items:center;
+}
+.flow-step{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:9px 7px;
+  text-align:center;
+  font-size:9.5pt;
+  line-height:1.65;
+  min-height:72px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.flow-step b{color:var(--accent);}
+.flow-arrow{
+  text-align:center;
+  color:var(--accent);
+  font-weight:bold;
+  font-size:13pt;
+}
+
+.bars{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 14px;
+  margin:12px 0 16px;
+  break-inside:avoid;
+}
+.bar-row{
+  display:grid;
+  grid-template-columns:105px 1fr;
+  gap:10px;
+  align-items:center;
+  margin:7px 0;
+  font-size:10pt;
+}
+.bar-label{font-weight:bold;color:var(--accent);}
+.bar-track{
+  background:var(--quote-bg);
+  border:1px solid var(--border);
+  border-radius:999px;
+  height:20px;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  background:var(--accent2);
+  border-radius:999px;
+}
+.bar-fill.half{width:50%;}
+.bar-fill.full{width:100%;}
+
+.dishes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.dish-card{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 9px;
+  text-align:center;
+  break-inside:avoid;
+}
+.dish-card h4{
+  margin:0 0 4px;
+  font-size:10.5pt;
+  color:var(--accent);
+}
+.dish{
+  width:100%;
+  min-height:132px;
+  background:var(--quote-bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:8px;
+  margin:7px 0;
+}
+.cell-shape{
+  background:var(--hl);
+  border:2px solid var(--accent2);
+  border-radius:48% 52% 50% 50% / 52% 48% 52% 48%;
+}
+.cell-normal{width:54px;height:54px;}
+.cell-shrink{width:40px;height:40px;border-radius:42% 58% 45% 55% / 55% 45% 58% 42%;}
+.cell-swell{width:74px;height:74px;}
+.dish-caption{font-size:9.5pt;line-height:1.65;text-align:center;}
+.dish-caption b{color:var(--accent);}
+.cell-note{font-size:9.5pt;text-align:center;margin-top:2px;}
+
+.term{
+  display:inline-block;
+  background:var(--head-bg);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:1px 10px;
+  font-size:9.5pt;
+  color:var(--accent);
+  margin:2px 0;
+}
+
+.small-note{font-size:10pt;}
+.center{text-align:center;}
+.final-box .box-t{font-size:11pt;}
+
+@page{size:A4;margin:15mm;}
+@media print{
+  body{max-width:850px;padding:0;font-size:11pt;}
+  .chapter,.cover{break-inside:auto;}
+  h2,h3{break-after:avoid;}
+  .box,.diagram,.tbl-wrap,.bars,.mindmap,blockquote,.dish-card{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <span class="kicker">جزوهٔ درسی</span>
+  <h1>غشای سلولی، انتشار، اسمز و تونیسیته</h1>
+  <p class="sub">از عبور مواد از غشای مصنوعی تا فشار اسمزی، اسمولاریته، اسمولالیته و کاربرد بالینی محلول‌های ایزوتونیک، هیپرتونیک و هیپوتونیک</p>
+  <div class="line"></div>
+  <p class="meta">موضوع اصلی: نفوذپذیری غشا، انتشار خالص آب، ذرات فعال اسمزی، فشار اسمزی و اثر محلول‌ها بر حجم سلول</p>
+</header>
+
+<section class="chapter">
+  <h2><span class="ch-num">۱</span><span class="ch-title">غشای مصنوعی و مسیرهای عبور مواد</span></h2>
+  <p class="lead">در این فصل ابتدا با غشای مصنوعی و ساختار سادهٔ آن آشنا می‌شویم؛ غشایی که فقط از دو لایهٔ چربی ساخته شده و هیچ پروتئین یا کانالی ندارد. سپس دسته‌های مختلف مولکول‌ها را از نظر سهولت عبور از این غشا بررسی می‌کنیم و در پایان، محدودیت‌های ظرفیت و سرعت انتقال را با مثال اتوبوس سرویس دانشگاه و مفهوم Vmax توضیح می‌دهیم.</p>
+
+  <h3>غشای مصنوعی چیست و چه ویژگی دارد؟</h3>
+  <p>غشای مصنوعی غشایی است که <mark>بدون پروتئین و بدون هیچ‌گونه کانال</mark> ساخته شده و فقط از دو لایهٔ چربی تشکیل شده است. این غشا به بعضی از مواد خیلی راحت اجازهٔ عبور می‌دهد، ولی در برابر خیلی از مواد دیگر عبور را خیلی به سختی اجازه می‌دهد. به همین دلیل، مولکول‌ها را بر اساس ویژگی‌های شیمیایی‌شان به چند دسته تقسیم می‌کنیم.</p>
+
+  <div class="mindmap">
+    <div class="mm-title">نقشهٔ کلی مفاهیم جزوه</div>
+    <span class="mm-center">غشا، انتشار و اسمز</span>
+    <div class="mm-grid">
+      <div class="mm-node"><b>نفوذپذیری غشای مصنوعی</b><br>دو لایهٔ چربی؛ آبگریز و قطبی؛ محدودیت ظرفیت و Vmax</div>
+      <div class="mm-node"><b>انتشار خالص و اسمز</b><br>انتشار در دو جهت؛ انتشار خالص آب از غشای نیمه‌تراوا</div>
+      <div class="mm-node"><b>ذرات فعال اسمزی</b><br>حل‌شدن در آب و عبور نکردن از غشای نیمه‌تراوا</div>
+      <div class="mm-node"><b>فشار اسمزی</b><br>فشار لازم برای متوقف کردن اسمز؛ mmHg</div>
+      <div class="mm-node"><b>اسمولاریته و اسمولالیته</b><br>تعداد ذرات فعال اسمزی در لیتر یا کیلوگرم آب</div>
+      <div class="mm-node"><b>تونیسیته و کاربرد بالینی</b><br>ایزوتونیک، هیپرتونیک، هیپوتونیک و مانیتول</div>
+    </div>
+  </div>
+
+  <h3>دستهٔ اول: مولکول‌های آبگریز و چربیدوست</h3>
+  <p>دستهٔ اول مولکول‌هایی هستند که <mark>آبگریز (هیدروفوب) ولی چربیدوست (لیپوفیل)</mark> هستند. این مولکول‌ها از خلال غشای چربی خیلی راحت عبور می‌کنند. نمونه‌های این دسته که در متن ذکر شد عبارت‌اند از: اکسیژن، دی‌اکسید کربن، نیتروژن و هورمون‌های استروئیدی. این مواد به‌راحتی از غشای مصنوعی دو لایهٔ چربی می‌گذرند.</p>
+
+  <h3>دستهٔ دوم: مولکول‌های قطبی</h3>
+  <p>دستهٔ دوم مولکول‌هایی هستند که قطبی‌اند. همان‌طور که در بیوشیمی گفته بودیم، مولکول‌های قطبی در آب راحت‌تر حل می‌شوند، ولی در چربی کمتر حل می‌شوند. به همین دلیل، این مواد از طریق چربی سخت‌تر عبور می‌کنند و عبورشان از غشای چربی دشوارتر خواهد بود.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>دسته</th>
+          <th>ویژگی کلیدی</th>
+          <th>نمونه‌ها</th>
+          <th>سهولت عبور از غشای چربی</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>دستهٔ اول</td>
+          <td>آبگریز (هیدروفوب) و چربیدوست (لیپوفیل)</td>
+          <td>اکسیژن، دی‌اکسید کربن، نیتروژن، هورمون‌های استروئیدی</td>
+          <td>خیلی راحت از خلال غشا عبور می‌کنند</td>
+        </tr>
+        <tr>
+          <td>دستهٔ دوم</td>
+          <td>قطبی؛ در آب راحت‌تر و در چربی کمتر حل می‌شوند</td>
+          <td>مولکول‌های قطبی</td>
+          <td>از طریق چربی سخت‌تر عبور می‌کنند</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box tip">
+    <div class="box-t">نکتهٔ کلیدی</div>
+    <p>غشای مصنوعی فقط دو لایهٔ چربی است؛ پس هر مولکولی که چربیدوست باشد مسیر آسانی برای عبور دارد، اما مولکول‌های قطبی در چربی کمتر حل می‌شوند و عبورشان دشوار است.</p>
+  </div>
+
+  <h3>محدودیت‌های انتقال: تشبیه اتوبوس سرویس دانشگاه</h3>
+  <p>در ادامهٔ بحث، بعضی از مولکول‌ها کوچک‌اند و بیشتر از ظرفیت موجود نمی‌توانند جابه‌جا شوند. برای درک بهتر این محدودیت، مثال اتوبوس سرویس دانشگاه را در نظر بگیرید: اتوبوس سرویس دانشگاه مثلاً ۴۰ نفر را می‌برد و بیشتر از آن جا ندارد. در این تشبیه چند محدودیت هم‌زمان دیده می‌شود:</p>
+  <ul>
+    <li><strong>محدودیت ظرفیت:</strong> تعداد صندلی‌ها یا تعداد اتوبوس‌ها محدود است و ظرفیت صندلی‌ها پر می‌شود.</li>
+    <li><strong>محدودیت سرعت تغییر شکل:</strong> اتوبوس باید برود، عده‌ای را پیاده کند و دوباره برگردد؛ این رفت‌وبرگشت زمان می‌برد و سرعت آن محدود است.</li>
+    <li><strong>محدودیت سقف سرعت:</strong> اتوبوس در داخل شهر نمی‌تواند بیشتر از ۱۲۰ کیلومتر بر ساعت برود؛ این هم محدودیت ایجاد می‌کند.</li>
+  </ul>
+  <p>مجموع این عوامل باعث می‌شود که سرعت انتقال محدود شود و به یک مکث یا سطح ثابت برسد. این محدودیت فقط مربوط به غشای مصنوعی نیست؛ در مورد هر نوع انتقادی که به ابزارهای خاصی نیاز داشته باشد، مثل <mark>پروتئین حامل</mark>، باز هم <mark>Vmax</mark> وجود دارد. حتی در انتقال وزیکولی نیز Vmax دیده می‌شود.</p>
+
+  <div class="diagram">
+    <div class="diagram-title">نمودار مفاهیم محدودیت انتقال و رسیدن به Vmax</div>
+    <div class="flow">
+      <div class="flow-step"><b>ظرفیت محدود</b><br>مانند اتوبوس ۴۰ نفره</div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step"><b>زمان رفت‌وبرگشت</b><br>پیاده کردن و بازگشت دوباره</div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step"><b>سقف سرعت</b><br>حداکثر ۱۲۰ در شهر</div>
+    </div>
+    <div class="arrow-note">نتیجه: محدودیت سرعت انتقال و رسیدن به یک مکث یا سطح ثابت به نام Vmax</div>
+  </div>
+
+  <div class="box example">
+    <div class="box-t">مثال برای فهم بهتر</div>
+    <p>فرض کنید اتوبوس سرویس باید چند گروه را جابه‌جا کند. حتی اگر مسیر باز باشد، سه چیز مانع می‌شود: تعداد صندلی‌های محدود، زمانی که صرف رفت‌وبرگشت می‌شود و سقف سرعت مجاز. به همین ترتیب، در انتقال از غشا، حامل‌ها و فرایندهای انتقال وزیکولی هم ظرفیت و سرعت محدودی دارند و در نهایت به Vmax می‌رسند.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۲</span><span class="ch-title">انتشار خالص و اسمز</span></h2>
+  <p class="lead">در این فصل ابتدا توضیح می‌دهیم چرا در بحث انتشار از «انتشار خالص» صحبت می‌کنیم و سپس اسمز را به‌عنوان انتشار خالص آب از غشای نیمه‌تراوا تعریف می‌کنیم. دو تعریف معادل اسمز و مفهوم غشای نیمه‌تراوا از نکات مهم این فصل است.</p>
+
+  <h3>چرا «انتشار خالص» را در نظر می‌گیریم؟</h3>
+  <p>انتشار آب را در اصطلاح <mark>اسمز (Osmosis)</mark> می‌نامیم. دربارهٔ همهٔ انتشارها باید بگویم که آنچه اهمیت دارد <mark>انتشار خالص</mark> است؛ زیرا انتشار در دو جهت صورت می‌گیرد، ولی ما برایند آن را حساب می‌کنیم و همان انتشار خالص را اندازه‌گیری می‌کنیم. این موضوع در هر دو جهت انتشار وجود دارد.</p>
+  <blockquote>
+    <p>در همهٔ انتشارها، انتشار در دو جهت انجام می‌شود؛ آنچه ما محاسبه و اندازه‌گیری می‌کنیم برایند این دو جهت، یعنی انتشار خالص است.</p>
+  </blockquote>
+
+  <h3>اسمز: انتشار خالص آب از خلال غشا</h3>
+  <p>اسمز عبارت است از <mark>انتشار خالص آب از خلال غشا</mark>. این غشا می‌تواند غشای چربی باشد یا غشای غیرچربی. غشایی که در اسمز نقش دارد، غشای نیمه‌تراواست. واژهٔ نیمه‌تراوا از دو بخش تشکیل شده است: «semi» به معنای نصف یا نیمه، و «permeable» به معنای تراوا یا نفوذپذیر؛ بنابراین <mark>نیمه‌تراوا یعنی نیمه‌نفوذپذیر</mark>.</p>
+  <p>غشای نیمه‌تراوا باید نسبت به آب نفوذپذیر باشد، ولی نسبت به مواد محلول نفوذناپذیر باشد. برای نمونه، سدیم کلراید (NaCl) که از سدیم و کلراید تشکیل شده است، نباید بتواند از این غشا عبور کند؛ در حالی که آب می‌تواند عبور کند.</p>
+
+  <div class="box tip">
+    <div class="box-t">شرط اصلی غشای نیمه‌تراوا</div>
+    <p><strong>نسبت به آب:</strong> نفوذپذیر است و به آب اجازهٔ عبور می‌دهد. <strong>نسبت به مواد محلول:</strong> نفوذناپذیر است و اجازهٔ عبور به آن‌ها نمی‌دهد؛ مانند سدیم کلراید (NaCl).</p>
+  </div>
+
+  <h3>دو تعریف معادل برای اسمز</h3>
+  <p>برای اسمز دو تعریف وجود دارد که هر دو درست‌اند:</p>
+  <ol>
+    <li><strong>تعریف اول:</strong> انتشار خالص آب از خلال یک غشای نیمه‌تراوا، از جایی که غلظت مولکول‌های آب بیشتر است به جایی که غلظت مولکول‌های آب کمتر است.</li>
+    <li><strong>تعریف دوم:</strong> حرکت خالص یا انتشار خالص آب از طریق غشای نیمه‌تراوا، از جایی که غلظت مواد محلول کمتر است به جایی که غلظت مواد محلول بیشتر است.</li>
+  </ol>
+
+  <blockquote>
+    <p>اگر غشا نیمه‌تراوا نباشد و مادهٔ محلول هم بتواند از آن عبور کند، فرایند دیگر اسمز محسوب نمی‌شود؛ پس در تعریف اسمز باید حتماً غشای نیمه‌تراوا را در نظر گرفت.</p>
+  </blockquote>
+
+  <div class="diagram">
+    <div class="diagram-title">جهت خالص حرکت آب در اسمز از غشای نیمه‌تراوا</div>
+    <div class="two-chamber">
+      <div class="chamber">
+        <span class="name">محلول رقیق</span>
+        <span class="desc">غلظت مادهٔ محلول کمتر<br>غلظت آب بیشتر</span>
+        <div class="dots">
+          <span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+      <div class="membrane">غشای<br>نیمه‌تراوا<br>فقط برای آب</div>
+      <div class="chamber">
+        <span class="name">محلول غلیظ</span>
+        <span class="desc">غلظت مادهٔ محلول بیشتر<br>غلظت آب کمتر</span>
+        <div class="dots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-note">جهت خالص حرکت آب: از محلول رقیق (آب بیشتر) به سمت محلول غلیظ (مادهٔ محلول بیشتر)</div>
+  </div>
+
+  <div class="box warning">
+    <div class="box-t">هشدار مفهومی</div>
+    <p>در تعریف اسمز، همیشه غشای نیمه‌تراوا را ذکر کنید. اگر غشا نیمه‌تراوا نباشد، اسمز تعریف‌شده در این درس برقرار نیست.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۳</span><span class="ch-title">ذرات فعال اسمزی</span></h2>
+  <p class="lead">اسمز به وجود ذراتی وابسته است که در آب حل می‌شوند اما نمی‌توانند از غشای نیمه‌تراوا عبور کنند. به این ذرات، ذرات فعال اسمزی می‌گوییم و در بدن نمونه‌های مهمی از آن‌ها وجود دارد.</p>
+
+  <h3>تعریف و دو شرط ذرات فعال اسمزی</h3>
+  <p><mark>ذرات فعال اسمزی</mark> ذراتی هستند که در آب پراکنده می‌شوند، اما از غشای نیمه‌تراوا عبور نمی‌کنند. این تعریف دو شرط دارد:</p>
+  <ol>
+    <li>ذره در آب حل و پراکنده شود.</li>
+    <li>ذره نتواند از غشای نیمه‌تراوا عبور کند.</li>
+  </ol>
+  <p>در داخل بدن ذرات فعال اسمزی زیادی وجود دارد؛ از جمله سدیم کلراید (همان نمک)، گلوکز، اسیدهای آمینه و حتی اوره. این مواد می‌توانند به‌عنوان <mark>ذرات فعال اسمزی</mark> عمل کنند.</p>
+
+  <div class="box tip">
+    <div class="box-t">نمونه‌های ذرات فعال اسمزی در بدن</div>
+    <ul>
+      <li>سدیم کلراید (NaCl) که همان نمک است.</li>
+      <li>گلوکز.</li>
+      <li>اسیدهای آمینه.</li>
+      <li>اوره.</li>
+    </ul>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>مادهٔ نمونه</th>
+          <th>ویژگی برای فعالیت اسمزی</th>
+          <th>نقش در اسمز</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>سدیم کلراید (NaCl)</td>
+          <td>در آب حل می‌شود و از غشای نیمه‌تراوا عبور نمی‌کند</td>
+          <td>ذرهٔ فعال اسمزی محسوب می‌شود</td>
+        </tr>
+        <tr>
+          <td>گلوکز</td>
+          <td>در آب حل می‌شود و از غشای نیمه‌تراوا عبور نمی‌کند</td>
+          <td>ذرهٔ فعال اسمزی محسوب می‌شود</td>
+        </tr>
+        <tr>
+          <td>اسیدهای آمینه</td>
+          <td>در آب حل می‌شوند و از غشای نیمه‌تراوا عبور نمی‌کنند</td>
+          <td>ذرهٔ فعال اسمزی محسوب می‌شوند</td>
+        </tr>
+        <tr>
+          <td>اوره</td>
+          <td>در آب حل می‌شود و از غشای نیمه‌تراوا عبور نمی‌کند</td>
+          <td>ذرهٔ فعال اسمزی محسوب می‌شود</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box example">
+    <div class="box-t">پرسش کلاس</div>
+    <p>پرسش این بود که کدام ماده ذرات فعال اسمزی بیشتری دارد. برای پاسخ به این پرسش، در فصل بعد یک مول سدیم کلراید را با یک مول گلوکز مقایسه می‌کنیم و نقش تعداد ذرات را بررسی می‌کنیم.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۴</span><span class="ch-title">فشار اسمزی و مقایسهٔ سدیم کلراید با گلوکز</span></h2>
+  <p class="lead">در این فصل ابتدا فشار اسمزی را با آزمایش پیستون و دو محفظه توضیح می‌دهیم، سپس با مقایسهٔ یک مول سدیم کلراید و یک مول گلوکز نشان می‌دهیم چرا تعداد ذرات فعال اسمزی مهم‌تر از وزن مولکولی است. در پایان، واحدهای اسمول و میلی‌اسمول را معرفی می‌کنیم.</p>
+
+  <h3>فشار اسمزی چیست؟</h3>
+  <p><mark>فشار اسمزی</mark> فشاری است که برای متوقف کردن اسمز آب به کار می‌رود. برای فهم این موضوع، آزمایشی با دو محفظه و یک پیستون را در نظر بگیرید:</p>
+  <ul>
+    <li>در محفظهٔ A آب به همراه ذرات محلول وجود دارد.</li>
+    <li>در محفظهٔ B نیز آب به همراه ذرات محلول وجود دارد.</li>
+    <li>بین دو محفظه یک غشای نیمه‌تراوا قرار دارد که فقط به آب اجازهٔ عبور می‌دهد.</li>
+  </ul>
+  <p>در این آزمایش، غلظت ذرات محلول در محفظهٔ B بیشتر از محفظهٔ A است. بنابراین حرکت خالص آب از محفظهٔ A به سمت محفظهٔ B انجام می‌شود. در نتیجه، حجم محفظهٔ B افزایش می‌یابد و حجم محفظهٔ A کاهش پیدا می‌کند تا جایی که آب آن کاملاً خالی می‌شود. اگر بخواهیم این دستگاه را به حالت اول برگردانیم و این اختلاف را جابه‌جا کنیم، باید فشاری اعمال کنیم که برابر با <mark>فشار اسمزی</mark> است. این فشار معمولاً بر حسب <mark>میلی‌متر جیوه (mmHg)</mark> اندازه‌گیری می‌شود.</p>
+
+  <div class="diagram">
+    <div class="diagram-title">آزمایش دو محفظه برای تعریف فشار اسمزی</div>
+    <div class="two-chamber">
+      <div class="chamber">
+        <span class="name">محفظهٔ A</span>
+        <span class="desc">آب + ذرات محلول<br>غلظت ذرات محلول کمتر</span>
+        <div class="dots">
+          <span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+      <div class="membrane">غشای نیمه‌تراوا<br>فقط عبور آب</div>
+      <div class="chamber">
+        <span class="name">محفظهٔ B</span>
+        <span class="desc">آب + ذرات محلول<br>غلظت ذرات محلول بیشتر</span>
+        <div class="dots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-note">حرکت خالص آب از A به B ← افزایش حجم B و کاهش حجم A ← اعمال فشار برای بازگشت به حالت اول = فشار اسمزی</div>
+  </div>
+
+  <div class="box tip">
+    <div class="box-t">تعریف طلایی</div>
+    <p>فشار اسمزی، فشاری است که برای متوقف کردن اسمز آب لازم است و با میلی‌متر جیوه اندازه‌گیری می‌شود.</p>
+  </div>
+
+  <h3>مقایسهٔ یک مول سدیم کلراید با یک مول گلوکز</h3>
+  <p>در شکل پایین سمت راست، <mark>اسمز معکوس (Reverse Osmosis)</mark> برای شیرین کردن و تصفیهٔ آب نشان داده شده است. حالا سؤال این است: یک مول سدیم کلراید و یک مول گلوکز، کدام‌یک فشار اسمزی بیشتری تولید می‌کنند؟</p>
+  <p>وزن مولکولی سدیم کلراید حدود ۵۸٫۵ گرم بر مول و وزن مولکولی گلوکز ۱۸۰ گرم بر مول است. فرض کنید یک مول از هر کدام را در یک لیتر آب حل کرده‌ایم؛ یعنی در هر دو محلول به اندازهٔ عدد آووگادرو مولکول یا ذره وجود دارد. با توجه به اینکه اندازه و وزن مولکولی گلوکز بزرگ‌تر است، ممکن است انتظار داشته باشیم گلوکز فشار اسمزی بیشتری تولید کند؛ ولی واقعیت این است که این‌گونه نیست.</p>
+  <p>علت این است که سدیم کلراید در آب به دو یون جداگانه، یعنی سدیم و کلراید، تفکیک می‌شود. بنابراین یک مول سدیم کلراید در محلول دو برابر ذره تولید می‌کند و فشار اسمزی آن <mark>دو برابر گلوکز</mark> خواهد بود. به عبارت دیگر، یک مول گلوکز برابر با یک اسمول است، ولی یک مول سدیم کلراید برابر با دو اسمول است.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ماده</th>
+          <th>وزن مولکولی</th>
+          <th>تعداد ذرات در محلول</th>
+          <th>تعداد اسمول از یک مول</th>
+          <th>فشار اسمزی نسبی</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>سدیم کلراید (NaCl)</td>
+          <td>حدود ۵۸٫۵ گرم بر مول</td>
+          <td>به دو یون سدیم و کلراید تفکیک می‌شود؛ ۲ ذره</td>
+          <td>۲ اسمول</td>
+          <td>دو برابر گلوکز</td>
+        </tr>
+        <tr>
+          <td>گلوکز</td>
+          <td>۱۸۰ گرم بر مول</td>
+          <td>تفکیک نمی‌شود؛ ۱ ذره</td>
+          <td>۱ اسمول</td>
+          <td>پایه (نصف سدیم کلراید)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bars">
+    <div class="mm-title">نمودار تعداد ذرات فعال اسمزی از یک مول ماده</div>
+    <div class="bar-row">
+      <span class="bar-label">گلوکز</span>
+      <div class="bar-track"><div class="bar-fill half"></div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">سدیم کلراید</span>
+      <div class="bar-track"><div class="bar-fill full"></div></div>
+    </div>
+    <p class="small-note center">یک مول گلوکز یک اسمول و یک مول سدیم کلراید دو اسمول ایجاد می‌کند.</p>
+  </div>
+
+  <h3>چرا وزن مولکولی بر فشار اسمزی اثر ندارد؟</h3>
+  <p>علت بی‌تأثیر بودن وزن مولکولی به رابطهٔ انرژی جنبشی با جرم و سرعت مولکول برمی‌گردد. انرژی جنبشی با جرم و مربع سرعت رابطه دارد؛ جرم و سرعت رابطهٔ عکس دارند: هرچه جرم یک مولکول بیشتر باشد، سرعت آن کمتر است. وقتی روابط را در کنار هم قرار می‌دهیم و فرمول را جابه‌جا می‌کنیم، جرم و سرعت اثر یکدیگر را خنثی می‌کنند و آنچه باقی می‌ماند فقط <mark>تعداد ذرات</mark> است.</p>
+  <p>البته یک شرط مهم وجود دارد: ذره باید فعال اسمزی باشد؛ یعنی در آب حل شود و از غشای نیمه‌تراوا عبور نکند. اگر این شرط برقرار باشد، هرچه تعداد ذرات فعال اسمزی بیشتر باشد، فشار اسمزی بیشتری تولید می‌شود. به همین دلیل، گلوکز با وزن مولکولی ۱۸۰ گرم بر مول، فقط یک اسمول ایجاد می‌کند، اما سدیم کلراید با وزن مولکولی ۵۸٫۵ گرم بر مول، چون به دو ذره تفکیک می‌شود، دو اسمول ایجاد می‌کند.</p>
+
+  <div class="box example">
+    <div class="box-t">جمع‌بندی مقایسه</div>
+    <p>وزن مولکولی بزرگ‌تر به‌تنهایی فشار اسمزی بیشتری ایجاد نمی‌کند. آنچه تعیین‌کننده است، تعداد ذرات فعال اسمزی در محلول است: یک مول گلوکز یک اسمول، و یک مول سدیم کلراید دو اسمول تولید می‌کند.</p>
+  </div>
+
+  <h3>اسمول و میلی‌اسمول</h3>
+  <p>در اینجا به یک واژهٔ مهم می‌رسیم: <mark>اسمول (Osmole)</mark>. اسمول به ذراتی گفته می‌شود که خاصیت فعال اسمزی دارند. بنابراین:</p>
+  <ul>
+    <li>یک مول گلوکز برابر با <mark>یک اسمول گلوکز</mark> است.</li>
+    <li>یک مول سدیم کلراید برابر با <mark>دو اسمول</mark> است.</li>
+    <li>یک مول برابر با یک اسمول، و یک میلی‌مول برابر با یک میلی‌اسمول است.</li>
+  </ul>
+  <p>وقتی از اسمز صحبت می‌کنیم، برای بیان غلظت گلوکز دیگر نمی‌گوییم «یک مول گلوکز»؛ بلکه می‌گوییم «یک اسمول گلوکز». به همین ترتیب، یک میلی‌مول برابر با یک میلی‌اسمول در نظر گرفته می‌شود.</p>
+
+  <div class="box tip">
+    <div class="box-t">قاعدهٔ تبدیل</div>
+    <p>در بحث اسمز، به‌جای مول از اسمول استفاده می‌کنیم: ۱ مول = ۱ اسمول و ۱ میلی‌مول = ۱ میلی‌اسمول؛ اما تعداد اسمول‌های یک ماده به تعداد ذرات فعال اسمزی آن بستگی دارد؛ برای مثال یک مول NaCl دو اسمول است و یک مول گلوکز یک اسمول.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۵</span><span class="ch-title">اسمولالیته، اسمولاریته و تخمین اسمولاریتهٔ پلاسما</span></h2>
+  <p class="lead">در این فصل دو اصطلاح پرکاربرد بالینی، یعنی اسمولالیته و اسمولاریته، را از نظر واحد و کاربرد مقایسه می‌کنیم. سپس روش تخمین اسمولاریتهٔ پلاسما از روی سه فاکتور آزمایشگاهی و عدد طبیعی آن را توضیح می‌دهیم.</p>
+
+  <h3>دو واژهٔ مهم: اسمولالیته و اسمولاریته</h3>
+  <p>در بالین دو واژهٔ <mark>اسمولالیته (Osmolality)</mark> و <mark>اسمولاریته (Osmolarity)</mark> زیاد شنیده می‌شوند:</p>
+  <ul>
+    <li><strong>اسمولالیته:</strong> تعداد ذرات فعال اسمزی در <mark>یک کیلوگرم آب</mark>.</li>
+    <li><strong>اسمولاریته:</strong> همان تعریف، با این تفاوت که تعداد ذرات فعال اسمزی در <mark>یک لیتر آب</mark> سنجیده می‌شود.</li>
+  </ul>
+  <p>از آنجا که یک لیتر آب تقریباً معادل یک کیلوگرم است، این دو معیار در عمل تقریباً برابر در نظر گرفته می‌شوند و اغلب به‌جای یکدیگر به کار می‌روند. معمولاً در بالین از اسمولاریته استفاده می‌کنیم، چون با حجم بیشتر سر و کار داریم.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>اصطلاح</th>
+          <th>تعریف</th>
+          <th>مبنای اندازه‌گیری</th>
+          <th>کاربرد و نکته</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>اسمولالیته (Osmolality)</td>
+          <td>تعداد ذرات فعال اسمزی</td>
+          <td>در یک کیلوگرم آب</td>
+          <td>معیار غلظت ذرات فعال اسمزی</td>
+        </tr>
+        <tr>
+          <td>اسمولاریته (Osmolarity)</td>
+          <td>تعداد ذرات فعال اسمزی</td>
+          <td>در یک لیتر آب</td>
+          <td>در بالین معمولاً از این واژه استفاده می‌شود؛ چون با حجم کار داریم</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box tip">
+    <div class="box-t">نکتهٔ کاربردی</div>
+    <p>چون یک لیتر آب تقریباً یک کیلوگرم است، اسمولالیته و اسمولاریته تقریباً برابرند و در بسیاری از مواقع به‌جای هم به کار می‌روند؛ با این حال تفاوت تعریف را باید به خاطر داشت.</p>
+  </div>
+
+  <h3>تخمین اسمولاریتهٔ پلاسما از آزمایش‌ها</h3>
+  <p>در بالین، برای تخمین اسمولاریتهٔ پلاسما از نتایج آزمایش‌ها استفاده می‌شود. برای این کار سه فاکتور اندازه‌گیری می‌شود:</p>
+  <ol>
+    <li><strong>غلظت سدیم:</strong> غلظت سدیم را در ۲ ضرب می‌کنند.</li>
+    <li><strong>غلظت گلوکز:</strong> غلظت گلوکز را بر حسب میلی‌گرم در دسی‌لیتر در ۰٫۰۵۵ (پنج‌صدم) ضرب می‌کنند.</li>
+    <li><strong>نیتروژن اورهٔ خون (BUN):</strong> غلظت نیتروژن اورهٔ خون نیز در محاسبه وارد می‌شود؛ این فاکتور به عنوان بخشی از نیتروژن اورهٔ خون (Blood Urea Nitrogen) شناخته می‌شود.</li>
+  </ol>
+  <p>سپس این سه مقدار با هم جمع می‌شوند و یک تخمین از اسمولاریتهٔ پلاسما به دست می‌آید. عدد طبیعی این تخمین حدود <mark>۲۸۰ تا ۳۰۰ میلی‌اسمول بر لیتر</mark> است. گفتنی است که این عدد در بعضی کتاب‌ها کمی پایین‌تر ذکر شده است؛ در ادامه و در شکل‌های مرجع ممکن است عدد ۲۸۰ را نیز ببینیم، در حالی که برای سادگی محاسبه از ۳۰۰ استفاده می‌کنیم.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>فاکتور</th>
+          <th>نحوهٔ ورود در تخمین</th>
+          <th>توضیح</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>سدیم</td>
+          <td>غلظت سدیم × ۲</td>
+          <td>مهم‌ترین تعیین‌کنندهٔ اسمولاریتهٔ پلاسما</td>
+        </tr>
+        <tr>
+          <td>گلوکز</td>
+          <td>غلظت گلوکز (میلی‌گرم در دسی‌لیتر) × ۰٫۰۵۵</td>
+          <td>سهم غلظت گلوکز در محاسبه</td>
+        </tr>
+        <tr>
+          <td>نیتروژن اورهٔ خون (BUN)</td>
+          <td>در جمع نهایی منظور می‌شود</td>
+          <td>غلظت نیتروژن اورهٔ خون</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>از این محاسبه و مطالب فصل قبل مشخص است که مهم‌ترین تعیین‌کنندهٔ اسمولاریتهٔ پلاسما، <mark>سدیم کلراید</mark> است؛ به‌ویژه سدیم نقش اصلی را دارد. به همین دلیل، در ارزیابی اسمولاریتهٔ پلاسما بیشترین اهمیت به غلظت سدیم داده می‌شود.</p>
+
+  <div class="box warning">
+    <div class="box-t">توجه به دامنهٔ طبیعی</div>
+    <p>عدد طبیعی اسمولاریتهٔ پلاسما حدود ۲۸۰ تا ۳۰۰ میلی‌اسمول بر لیتر است. این عدد در کتاب‌های مختلف ممکن است کمی متفاوت باشد؛ در بعضی منابع ۲۸۰ و در محاسبات ساده‌تر ۳۰۰ در نظر گرفته می‌شود.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۶</span><span class="ch-title">رابطهٔ اسمولاریته با فشار اسمزی</span></h2>
+  <p class="lead">در این فصل می‌بینیم که هر میلی‌اسمول بر لیتر از ذرات فعال اسمزی چه مقدار فشار اسمزی ایجاد می‌کند. سپس با ضرب آن در اسمولاریتهٔ مایعات بدن، فشار اسمزی بسیار بزرگ حاصل را محاسبه می‌کنیم و دلیل اینکه چرا این فشار عظیم در عمل باعث جابه‌جایی انفجاری آب نمی‌شود را توضیح می‌دهیم.</p>
+
+  <h3>هر میلی‌اسمول چند میلی‌متر جیوه فشار ایجاد می‌کند؟</h3>
+  <p>در دمای طبیعی بدن، هر <mark>یک میلی‌اسمول بر لیتر</mark> اسمولاریته، فشاری نزدیک به <mark>۱۹٫۳ میلی‌متر جیوه</mark> ایجاد می‌کند. اگر دما بالاتر برود، این مقدار تغییر می‌کند؛ بنابراین این رابطه در دمای طبیعی بدن بیان شده است.</p>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>اسمولاریته</th>
+          <th>فشار اسمزی تقریبی</th>
+          <th>توضیح</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>۱ میلی‌اسمول بر لیتر</td>
+          <td>نزدیک به ۱۹٫۳ میلی‌متر جیوه</td>
+          <td>در دمای طبیعی بدن</td>
+        </tr>
+        <tr>
+          <td>۳۰۰ میلی‌اسمول بر لیتر</td>
+          <td>۵۷۹۰ میلی‌متر جیوه</td>
+          <td>محاسبهٔ ۳۰۰ × ۱۹٫۳ برای مایعات بدن</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box example">
+    <div class="box-t">محاسبهٔ فشار اسمزی مایعات بدن</div>
+    <p>اسمولاریتهٔ مایعات بدن حدود ۳۰۰ میلی‌اسمول بر لیتر است. اگر این عدد را رند کنیم و در ۱۹٫۳ ضرب کنیم، فشار اسمزی تقریبی به دست می‌آید:</p>
+    <p class="center"><strong>۳۰۰ × ۱۹٫۳ = ۵۷۹۰ میلی‌متر جیوه</strong></p>
+    <p>این عدد بسیار بزرگی است؛ فشار خون بیش از ۲۰۰ میلی‌متر جیوه می‌تواند باعث سکته شود، در حالی که فشار اسمزی محاسبه‌شده در اینجا ۵۷۹۰ میلی‌متر جیوه است.</p>
+  </div>
+
+  <h3>چرا این فشار بزرگ باعث جابه‌جایی سریع و انفجاری آب نمی‌شود؟</h3>
+  <p>فشار اسمزی ۵۷۹۰ میلی‌متر جیوه واقعاً می‌تواند آب را با قدرت زیادی بکشد؛ ولی در عمل، چون در دو طرف غشا اسمولاریته تقریباً یکسان است، آب با سرعت بسیار زیادی جابه‌جا نمی‌شود و حرکت آن کندتر انجام می‌گیرد. معمولاً آب نیز به دنبال اسمز حرکت می‌کند.</p>
+  <blockquote>
+    <p>هر میلی‌اسمول بر لیتر، در دمای طبیعی بدن حدود ۱۹٫۳ میلی‌متر جیوه فشار اسمزی ایجاد می‌کند؛ پس ۳۰۰ میلی‌اسمول بر لیتر به حدود ۵۷۹۰ میلی‌متر جیوه می‌رسد، اما برابری تقریبی دو طرف غشا مانع جابه‌جایی سریع و شدید آب می‌شود.</p>
+  </blockquote>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۷</span><span class="ch-title">تونیسیته و رفتار سلول در محلول‌ها</span></h2>
+  <p class="lead">در این فصل با اصطلاح تونیسیته آشنا می‌شویم و تفاوت آن را با اسمولاریته روشن می‌کنیم. سپس سه نوع محلول ایزوتونیک، هیپرتونیک و هیپوتونیک را تعریف می‌کنیم و با آزمایش سه ظرف A، B و C اثر آن‌ها را بر حجم سلول بررسی می‌کنیم. در پایان، کاربرد بالینی این مفاهیم و نقش مانیتول در کاهش فشار داخل جمجمه توضیح داده می‌شود.</p>
+
+  <h3>تونیسیته چیست و چه تفاوتی با اسمولاریته دارد؟</h3>
+  <p><mark>تونیسیته (Tonicity)</mark> واژه‌ای است که در بالین زیاد استفاده می‌شود. تعریف تونیسیته تقریباً همان تعریف اسمولاریته است: تعداد ذرات فعال اسمزی در یک لیتر آب. تفاوت اصلی در کاربرد آن است: وقتی از تونیسیته استفاده می‌کنیم که بخواهیم اثر محلول را بر <mark>حجم سلول</mark> بسنجیم. به عبارت دیگر، اگر محلول بتواند روی سلول اثر بگذارد و حجم سلول را تغییر دهد، آن موقع واژهٔ تونیسیته را به کار می‌بریم.</p>
+
+  <div class="box tip">
+    <div class="box-t">تفاوت کلیدی</div>
+    <p><strong>اسمولاریته:</strong> تعداد ذرات فعال اسمزی در یک لیتر آب. <strong>تونیسیته:</strong> همان معیار، اما وقتی به اثر محلول بر حجم سلول توجه داریم و می‌خواهیم بدانیم آیا حجم سلول تغییر می‌کند یا نه.</p>
+  </div>
+
+  <h3>سه دستهٔ محلول: ایزوتونیک، هیپرتونیک و هیپوتونیک</h3>
+  <p>در بالین سرم‌های زیادی داریم: بعضی <mark>ایزوتونیک</mark>، بعضی <mark>هیپرتونیک</mark> و بعضی <mark>هیپوتونیک</mark> هستند. پیشوندها معنی روشنی دارند:</p>
+  <ul>
+    <li><strong>ایزو:</strong> یعنی برابر؛ اسمولاریتهٔ محلول با سلول یکی است.</li>
+    <li><strong>هایپر:</strong> یعنی بیشتر؛ اسمولاریتهٔ محلول بیشتر از سلول است.</li>
+    <li><strong>هایپو:</strong> یعنی کمتر؛ اسمولاریتهٔ محلول کمتر از سلول است و ذرات کمتری دارد.</li>
+  </ul>
+  <ul>
+    <li><strong>محلول ایزوتونیک:</strong> محلولی است که اسمولاریتهٔ آن با مایع خارج سلولی و داخل سلولی برابر است.</li>
+    <li><strong>محلول هیپرتونیک:</strong> محلولی است که اسمولاریتهٔ آن بیشتر است.</li>
+    <li><strong>محلول هیپوتونیک:</strong> محلولی است که اسمولاریتهٔ آن کمتر است و ذرات فعال اسمزی کمتری دارد.</li>
+  </ul>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>نوع محلول</th>
+          <th>معنی پیشوند</th>
+          <th>اسمولاریته نسبت به سلول</th>
+          <th>رفتار آب</th>
+          <th>اثر بر سلول</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ایزوتونیک</td>
+          <td>ایزو = برابر</td>
+          <td>برابر با مایع داخل و خارج سلول</td>
+          <td>حرکت خالص آب تقریباً صفر است</td>
+          <td>حجم سلول تغییر نمی‌کند</td>
+        </tr>
+        <tr>
+          <td>هیپرتونیک</td>
+          <td>هایپر = بیشتر</td>
+          <td>بیشتر از سلول</td>
+          <td>آب از داخل سلول به بیرون حرکت می‌کند</td>
+          <td>سلول چروکیده و کوچک می‌شود</td>
+        </tr>
+        <tr>
+          <td>هیپوتونیک</td>
+          <td>هایپو = کمتر</td>
+          <td>کمتر از سلول</td>
+          <td>آب از بیرون وارد سلول می‌شود</td>
+          <td>سلول متورم و بزرگ می‌شود</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>آزمایش سه ظرف A، B و C</h3>
+  <p>سه ظرف داریم و یک سلول را در هر کدام قرار می‌دهیم. در شکل مربوط، ظرف A ایزوتونیک، ظرف B هیپرتونیک و ظرف C هیپوتونیک است. ذرات فعال اسمزی با نقطه‌های بنفش نشان داده شده‌اند: در ظرف A مقدار متوسط، در ظرف B بسیار زیاد و در ظرف C بسیار کم است.</p>
+  <p>در این شکل، اسمولاریتهٔ طبیعی سلول ۲۸۰ در نظر گرفته شده است؛ توجه کنید که در همان شکل کتاب گایتون اعداد متفاوت‌اند و ۲۸۰ طبیعی در نظر گرفته شده، در حالی که ما در محاسبات قبلی از ۳۰۰ استفاده کردیم. حالا فرض کنید اسمولاریتهٔ طبیعی سلول ۲۸۰ باشد:</p>
+  <ul>
+    <li><strong>ظرف A (ایزوتونیک، ۲۸۰):</strong> اسمولاریتهٔ بیرون با داخل سلول برابر است؛ حرکت خالص آب تقریباً صفر می‌شود و حجم سلول تغییر نمی‌کند.</li>
+    <li><strong>ظرف B (هیپرتونیک، ۳۶۰):</strong> اسمولاریتهٔ بیرون بسیار زیاد است. آب از جایی که غلظت آب کمتر (داخل سلول) به جایی که غلظت آب بیشتر (بیرون) حرکت می‌کند؛ یعنی آب از داخل سلول به سمت بیرون می‌رود و سلول چروکیده می‌شود.</li>
+    <li><strong>ظرف C (هیپوتونیک، ۲۰۰):</strong> اسمولاریتهٔ بیرون کمتر از داخل سلول است. آب از بیرون وارد سلول می‌شود و سلول متورم و بزرگ می‌شود.</li>
+  </ul>
+
+  <div class="diagram">
+    <div class="diagram-title">رفتار سلول در سه محیط ایزوتونیک، هیپرتونیک و هیپوتونیک</div>
+    <div class="dishes">
+      <div class="dish-card">
+        <h4>ظرف A: ایزوتونیک</h4>
+        <div class="dish">
+          <div class="dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="cell-shape cell-normal"></div>
+          <div class="dish-caption">اسمولاریتهٔ بیرون: <b>۲۸۰</b><br>سلول: ۲۸۰</div>
+        </div>
+        <div class="cell-note">حرکت خالص آب تقریباً صفر؛ حجم سلول تغییر نمی‌کند</div>
+      </div>
+      <div class="dish-card">
+        <h4>ظرف B: هیپرتونیک</h4>
+        <div class="dish">
+          <div class="dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="cell-shape cell-shrink"></div>
+          <div class="dish-caption">اسمولاریتهٔ بیرون: <b>۳۶۰</b><br>سلول: ۲۸۰</div>
+        </div>
+        <div class="cell-note">آب از سلول خارج می‌شود؛ سلول چروکیده می‌شود</div>
+      </div>
+      <div class="dish-card">
+        <h4>ظرف C: هیپوتونیک</h4>
+        <div class="dish">
+          <div class="dots">
+            <span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="cell-shape cell-swell"></div>
+          <div class="dish-caption">اسمولاریتهٔ بیرون: <b>۲۰۰</b><br>سلول: ۲۸۰</div>
+        </div>
+        <div class="cell-note">آب وارد سلول می‌شود؛ سلول متورم می‌شود</div>
+      </div>
+    </div>
+    <div class="arrow-note">پس در محیط هیپرتونیک سلول چروکیده و در محیط هیپوتونیک سلول متورم می‌شود؛ در محیط ایزوتونیک حجم سلول ثابت می‌ماند.</div>
+  </div>
+
+  <div class="box warning">
+    <div class="box-t">جمع‌بندی جهت حرکت آب</div>
+    <p>آب همیشه از جایی که غلظت آب بیشتر است به جایی که غلظت آب کمتر است حرکت می‌کند؛ یعنی از محیط با غلظت مواد محلول کمتر به محیط با غلظت مواد محلول بیشتر. بنابراین در محیط هیپرتونیک آب از سلول خارج می‌شود و سلول چروکیده می‌شود؛ در محیط هیپوتونیک آب وارد سلول می‌شود و سلول متورم می‌شود.</p>
+  </div>
+
+  <h3>اهمیت بالینی تونیسیته و انتخاب سرم</h3>
+  <p>در بالین معمولاً مایع‌هایی که تزریق می‌کنیم <mark>ایزوتونیک</mark> هستند تا روی سلول اثر نگذارند. در بعضی حالات نیز از مایع‌های غیرایزوتونیک استفاده می‌شود:</p>
+  <ul>
+    <li>وقتی تشخیص دهند که اسمولاریتهٔ پلاسما به شدت زیاد است، می‌توان از مایع <strong>هیپوتونیک</strong> استفاده کرد تا اسمولاریتهٔ پلاسما کاهش یابد.</li>
+    <li>وقتی تشخیص دهند که اسمولاریتهٔ پلاسما خیلی کم است، می‌توان از مایع <strong>هیپرتونیک</strong> استفاده کرد.</li>
+  </ul>
+  <p>البته باید توجه داشت که تزریق مایع غیرایزوتونیک باید با در نظر گرفتن اثر آن بر حجم سلول باشد؛ همان نکته‌ای که تونیسیته برای بیان آن به کار می‌رود.</p>
+
+  <h3>مانیتول و کاهش فشار داخل جمجمه</h3>
+  <p>یکی از محلول‌های هیپرتونیک که کاربرد بالینی مهمی دارد، <mark>مانیتول</mark> است. مانیتول یک سرم هیپرتونیک است. وقتی فشار داخل جمجمه افزایش پیدا می‌کند، این سرم را تزریق می‌کنند. افزایش فشار داخل جمجمه در این بحث به خاطر افزایش فشار مایع مغزی-نخاعی (CSF) مطرح شد؛ CSF با وریدها مجاورت دارد و همین موضوع در جابه‌جایی آب اهمیت دارد.</p>
+  <p>مانیتول تزریق‌شده در خون، اسمولاریتهٔ خون را بالا می‌برد؛ در مثال کلاس، اسمولاریتهٔ مانیتول حدود ۴۰۰ در برابر حدود ۳۰۰ پلاسما ذکر شد. در نتیجه، آب از بافت‌ها و از سمت مایع مغزی-نخاعی به سمت خون کشیده می‌شود و فشار داخل جمجمه پایین می‌آید. به همین دلیل، مانیتول بیشتر برای کاهش فشار داخل جمجمه استفاده می‌شود.</p>
+
+  <div class="box example">
+    <div class="box-t">مکانیسم مانیتول در یک نگاه</div>
+    <ol>
+      <li>مانیتول هیپرتونیک (با اسمولاریتهٔ حدود ۴۰۰ در مثال) به خون تزریق می‌شود.</li>
+      <li>اسمولاریتهٔ خون از حدود ۳۰۰ بالاتر می‌رود.</li>
+      <li>آب از بخش‌های مجاور، از جمله بافت و مایع مغزی-نخاعی، به سمت خون کشیده می‌شود.</li>
+      <li>در نتیجه فشار داخل جمجمه کاهش پیدا می‌کند.</li>
+    </ol>
+  </div>
+
+  <div class="box summary">
+    <div class="box-t">جمع‌بندی فصل</div>
+    <p>تونیسیته، اثر محلول بر حجم سلول را نشان می‌دهد: ایزوتونیک حجم سلول را ثابت نگه می‌دارد، هیپرتونیک باعث خروج آب و چروکیدگی سلول می‌شود و هیپوتونیک باعث ورود آب و تورم سلول می‌شود. در بالین معمولاً از مایع ایزوتونیک استفاده می‌شود، اما در موارد خاص ممکن است مایع هیپوتونیک یا هیپرتونیک (مانند مانیتول برای کاهش فشار داخل جمجمه) به کار رود.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="ch-num">۸</span><span class="ch-title">جمع‌بندی پایانی</span></h2>
+  <p class="lead">در این جزوه مسیر مفاهیم را از ساختار غشای مصنوعی تا رفتار سلول در محلول‌های مختلف دنبال کردیم. ابتدا دیدیم که غشای مصنوعی فقط دو لایهٔ چربی است و مولکول‌های چربیدوست مانند اکسیژن، دی‌اکسید کربن، نیتروژن و هورمون‌های استروئیدی به‌راحتی از آن عبور می‌کنند، اما مولکول‌های قطبی در چربی کمتر حل می‌شوند. سپس مفهوم انتشار خالص، اسمز، ذرات فعال اسمزی، فشار اسمزی، اسمول و واحدهای غلظت را بررسی کردیم و در نهایت به تونیسیته و کاربرد بالینی محلول‌ها رسیدیم.</p>
+
+  <div class="box final-box">
+    <div class="box-t">نکات کلیدی نهایی</div>
+    <ul>
+      <li>غشای مصنوعی بدون پروتئین و کانال است و فقط از دو لایهٔ چربی تشکیل شده است.</li>
+      <li>مولکول‌های آبگریز و چربیدوست راحت از غشا عبور می‌کنند؛ مولکول‌های قطبی در چربی کمتر حل می‌شوند و سخت‌تر عبور می‌کنند.</li>
+      <li>محدودیت ظرفیت، سرعت تغییر شکل و سقف سرعت باعث می‌شوند انتقال به یک سطح ثابت یا Vmax برسد؛ این موضوع در پروتئین‌های حامل و انتقال وزیکولی هم دیده می‌شود.</li>
+      <li>انتشار در دو جهت انجام می‌شود و آنچه اندازه‌گیری می‌کنیم انتشار خالص است.</li>
+      <li>اسمز، انتشار خالص آب از غشای نیمه‌تراوا از محلول رقیق به سمت محلول غلیظ است.</li>
+      <li>غشای نیمه‌تراوا برای آب نفوذپذیر و برای مواد محلول مانند سدیم کلراید نفوذناپذیر است.</li>
+      <li>ذرات فعال اسمزی در آب حل می‌شوند و از غشای نیمه‌تراوا عبور نمی‌کنند؛ مانند سدیم کلراید، گلوکز، اسیدهای آمینه و اوره.</li>
+      <li>فشار اسمزی، فشار لازم برای متوقف کردن اسمز است و با میلی‌متر جیوه اندازه‌گیری می‌شود.</li>
+      <li>وزن مولکولی فشار اسمزی را تعیین نمی‌کند؛ تعداد ذرات فعال اسمزی تعیین‌کننده است. یک مول NaCl دو اسمول و یک مول گلوکز یک اسمول می‌دهد.</li>
+      <li>اسمولالیته در یک کیلوگرم آب و اسمولاریته در یک لیتر آب سنجیده می‌شود؛ این دو تقریباً برابرند و در بالین معمولاً اسمولاریته به کار می‌رود.</li>
+      <li>اسمولاریتهٔ پلاسما با سه فاکتور سدیم (×۲)، گلوکز (×۰٫۰۵۵) و نیتروژن اورهٔ خون تخمین زده می‌شود و مقدار طبیعی آن حدود ۲۸۰ تا ۳۰۰ میلی‌اسمول بر لیتر است؛ سدیم مهم‌ترین تعیین‌کننده است.</li>
+      <li>در دمای طبیعی بدن، هر یک میلی‌اسمول بر لیتر حدود ۱۹٫۳ میلی‌متر جیوه فشار اسمزی ایجاد می‌کند؛ برای ۳۰۰ میلی‌اسمول بر لیتر این مقدار حدود ۵۷۹۰ میلی‌متر جیوه است.</li>
+      <li>تونیسیته اثر محلول بر حجم سلول را بیان می‌کند: ایزوتونیک حجم را ثابت نگه می‌دارد، هیپرتونیک سلول را چروکیده و هیپوتونیک سلول را متورم می‌کند.</li>
+      <li>در بالین معمولاً مایع ایزوتونیک تزریق می‌شود؛ در موارد خاص، هیپوتونیک برای اسمولاریتهٔ بسیار بالا و هیپرتونیک برای اسمولاریتهٔ بسیار پایین به کار می‌رود. مانیتول یک محلول هیپرتونیک است که برای کاهش فشار داخل جمجمه استفاده می‌شود.</li>
+    </ul>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>واژه</th>
+        <th>توضیح یک‌خطی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>غشای مصنوعی</td>
+        <td>غشایی بدون پروتئین و کانال که فقط از دو لایهٔ چربی ساخته شده است.</td>
+      </tr>
+      <tr>
+        <td>هیدروفوب (آبگریز)</td>
+        <td>مولکولی که با آب تعامل خوبی ندارد و آبگریز است.</td>
+      </tr>
+      <tr>
+        <td>لیپوفیل (چربیدوست)</td>
+        <td>مولکولی که در چربی حل می‌شود و به چربی علاقه دارد.</td>
+      </tr>
+      <tr>
+        <td>مولکول قطبی</td>
+        <td>مولکولی که در آب راحت‌تر و در چربی کمتر حل می‌شود.</td>
+      </tr>
+      <tr>
+        <td>Vmax</td>
+        <td>حداکثر سرعت انتقال وقتی ابزارهای انتقال به ظرفیت و سقف سرعت خود می‌رسند.</td>
+      </tr>
+      <tr>
+        <td>انتشار خالص</td>
+        <td>برایند انتشار در دو جهت که اندازه‌گیری می‌شود.</td>
+      </tr>
+      <tr>
+        <td>اسمز (Osmosis)</td>
+        <td>انتشار خالص آب از غشای نیمه‌تراوا از محلول رقیق به سمت محلول غلیظ.</td>
+      </tr>
+      <tr>
+        <td>غشای نیمه‌تراوا</td>
+        <td>غشایی که برای آب نفوذپذیر و برای مواد محلول نفوذناپذیر است.</td>
+      </tr>
+      <tr>
+        <td>ذرهٔ فعال اسمزی</td>
+        <td>ذره‌ای که در آب حل می‌شود ولی از غشای نیمه‌تراوا عبور نمی‌کند.</td>
+      </tr>
+      <tr>
+        <td>فشار اسمزی</td>
+        <td>فشار لازم برای متوقف کردن اسمز که با میلی‌متر جیوه اندازه‌گیری می‌شود.</td>
+      </tr>
+      <tr>
+        <td>اسمول (Osmole)</td>
+        <td>واحد ذرات دارای خاصیت فعال اسمزی؛ یک مول NaCl دو اسمول و یک مول گلوکز یک اسمول است.</td>
+      </tr>
+      <tr>
+        <td>اسمولالیته</td>
+        <td>تعداد ذرات فعال اسمزی در یک کیلوگرم آب.</td>
+      </tr>
+      <tr>
+        <td>اسمولاریته</td>
+        <td>تعداد ذرات فعال اسمزی در یک لیتر آب.</td>
+      </tr>
+      <tr>
+        <td>تونیسیته</td>
+        <td>اثر محلول بر حجم سلول؛ معیار برای ایزوتونیک، هیپرتونیک یا هیپوتونیک بودن محلول.</td>
+      </tr>
+      <tr>
+        <td>ایزوتونیک</td>
+        <td>محلولی که اسمولاریتهٔ آن با مایع داخل و خارج سلول برابر است.</td>
+      </tr>
+      <tr>
+        <td>هیپرتونیک</td>
+        <td>محلولی با اسمولاریتهٔ بیشتر از سلول که باعث خروج آب و چروکیدگی سلول می‌شود.</td>
+      </tr>
+      <tr>
+        <td>هیپوتونیک</td>
+        <td>محلولی با اسمولاریتهٔ کمتر از سلول که باعث ورود آب و تورم سلول می‌شود.</td>
+      </tr>
+      <tr>
+        <td>مانیتول</td>
+        <td>محلول هیپرتونیک که برای کشیدن آب به خون و کاهش فشار داخل جمجمه تزریق می‌شود.</td>
+      </tr>
+      <tr>
+        <td>CSF</td>
+        <td>مایع مغزی-نخاعی که فشار آن در افزایش فشار داخل جمجمه نقش دارد.</td>
+      </tr>
+      <tr>
+        <td>BUN</td>
+        <td>نیتروژن اورهٔ خون که یکی از سه فاکتور تخمین اسمولاریتهٔ پلاسماست.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box summary">
+    <div class="box-t">سخن پایانی</div>
+    <p>محور اصلی این جزوه یک ایدهٔ ساده است: آب به دنبال اسمز حرکت می‌کند و آنچه جهت و مقدار این حرکت را تعیین می‌کند، تعداد ذرات فعال اسمزی و اختلاف غلظت آن‌ها در دو طرف غشای نیمه‌تراواست. از همین ایده می‌توان فشار اسمزی، اسمولاریته، تونیسیته و کاربرد بالینی محلول‌هایی مانند مانیتول را توضیح داد. در پایان جلسه نیز اشاره شد که بحث بعدی به انتقال فعال (Active Transport) اختصاص دارد.</p>
+  </div>
+</section>
+
+</body>
+</html>
